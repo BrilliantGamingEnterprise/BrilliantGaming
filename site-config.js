@@ -31,17 +31,18 @@ const currencyFlagClasses = {
 // 填入带马来西亚时区的 ISO 时间，过期项目会自动从轮播中移除。
 const promotionSettings = {
   enabled: true,
-  id: 'homepage-genshin-welkin-2026-10',
+  id: 'homepage-hok-wuyue-return-2026-11',
   showOncePerSession: true,
   delayMs: 700,
   autoAdvanceMs: 5200,
   slides: [
     {
-      id: 'monster-hunter-outlanders-new-2026-10',
-      image: 'assets/images/promotions/monster-hunter-outlanders-new-v2.png',
-      altZh: '新游戏上架：魔物猎人 Outlanders，登录充值。点击查看商品。',
-      altEn: 'New top-up service: Monster Hunter Outlanders. Login top-up. View products.',
-      href: '/games/monster-hunter-outlanders/',
+      id: 'hok-cn-wuyue-return-2026-11',
+      image: 'assets/images/promotions/hok-wuyue-return-v1.jpg',
+      altZh: '王者荣耀中国服，山河志·五岳鼠年限定返场：伽罗·太华、韩信·飞衡、庄周·玄嵩、典韦·岱宗、甄姬·幽恒。点击咨询皮肤代抽。',
+      altEn: 'Honor of Kings China: five Year of the Rat skins return — Garo (Taihua), Han Xin (Feiheng), Zhuang Zhou (Xuansong), Dian Wei (Daizong), and Zhen Ji (Youheng). Contact us for draw assistance.',
+      whatsappMessageZh: '你好，我想咨询王者荣耀中国服鼠年限定「山河志·五岳」的皮肤代抽。想抽的皮肤是：',
+      whatsappMessageEn: 'Hi, I would like to ask about draw assistance for the Year of the Rat Five Mountains skins in Honor of Kings China. My preferred skin is:',
       startsAt: '',
       endsAt: ''
     },

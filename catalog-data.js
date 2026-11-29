@@ -2550,6 +2550,23 @@ const categories = {
   }
 };
 
+const tencentIdentityVerificationSection = {
+  id: 'identity-verification',
+  title: '实名认证',
+  subtitle: 'Identity Verification',
+  platform: 'shared',
+  icon: '◆',
+  products: [
+    { title: '健康系统', en: 'Health System', price: 'RM 10.00', note: '健康系统 / Health System' },
+    { title: '首次人脸识别', en: 'First-time Facial Verification', price: 'RM 60.00', note: '首次人脸识别 / First-time Facial Verification' },
+    { title: '人脸识别', en: 'Facial Verification', price: 'RM 80.00–150.00', status: 'inquiry', note: '联系客服核对 / Contact customer service to confirm' }
+  ]
+};
+
+for (const game of categories.cn.games) {
+  game.productSections.push(tencentIdentityVerificationSection);
+}
+
 // 保留各平台到账比例；自定义金额从询价改为与钱包相同的自动计价。
 for (const game of Object.values(categories).flatMap((category) => category.games)) {
   if (!['douyin-live', 'huya-live', 'douyu-live', 'kuaishou-live'].includes(game.id)) continue;

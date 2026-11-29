@@ -779,6 +779,11 @@ function formatCurrencyAmount(amount, currency = activeCurrency) {
 }
 
 function formatPriceForCurrency(price) {
+  const range = String(price || '').match(/^RM\s+(\d+(?:\.\d+)?)\s*[–-]\s*(\d+(?:\.\d+)?)$/i);
+  if (range) {
+    const formatEndpoint = (amount) => formatCurrencyAmount(getConvertedAmountFromMyr(amount));
+    return `${formatEndpoint(range[1])}–${formatEndpoint(range[2]).replace(/^\S+\s+/, '')}`;
+  }
   if (!hasNumericPrice(price)) return localizedText(price || '');
 
   const myrAmount = parsePrice(price);
@@ -2375,11 +2380,6 @@ const compactProductReferenceCrops = new Map([
   }]),
   // Pokémon GO Web Store's XL PokéCoin art; the store-only bonus is not part of our listing.
   ['pokemon-go:14500 金币', { image: 'pokecoin-cart.webp', width: 384, height: 384, viewBox: '0 63 384 304' }],
-  // Codashop Malaysia uses one VP mark for all six tiers. Give the dark mark a readable backing.
-  ...[475, 1000, 2050, 3650, 5350, 11000].map(amount => [
-    `valorant:${amount} VP`, { image: 'vp.png', width: 150, height: 150, viewBox: '23 23 104 104', lightBacking: true }
-  ]),
-  // The supplied store reference uses the same voucher art for all six tiers.
   ...[
     ['110', 110, '278 397 470 410'], ['600', 600, '73 146 877 777'],
     ['1,300', 1300, '43 17 940 990'], ['2,700', 2700, '56 10 914 1005'],
@@ -2387,6 +2387,11 @@ const compactProductReferenceCrops = new Map([
   ].map(([title, amount, viewBox]) => [`pokemon-go:${title} 宝可币`, {
     image: `pokecoin-${amount}.webp`, width: 1024, height: 1024, viewBox
   }]),
+  // Codashop Malaysia uses one VP mark for all six tiers. Give the dark mark a readable backing.
+  ...[475, 1000, 2050, 3650, 5350, 11000].map(amount => [
+    `valorant:${amount} VP`, { image: 'vp.png', width: 150, height: 150, viewBox: '23 23 104 104', lightBacking: true }
+  ]),
+  // The supplied store reference uses the same voucher art for all six tiers.
   ...['68 + 7 金券', '98 + 12 金券', '128 + 20 金券', '198 + 32 金券', '328 + 62 金券', '648 + 142 金券']
     .map(title => [`shan-jiang-sanguo:${title}`, { image: 'voucher-reference.png', width: 533, height: 705, viewBox: '80 32 90 90' }]),
   // Official Android top-up guide (towerofsaviors.com): crop only the blue Magic Stone art, not prices or offers.
@@ -2601,7 +2606,11 @@ function makeProductCard(product, gameId = '', section = null, sectionKey = '', 
   const sectionZh = cardContext.sectionZh ?? section?.title ?? '';
   const sectionEn = cardContext.sectionEn ?? (section ? englishSectionTitle(section) : '');
   const sectionTitle = isEnglishLanguage() ? sectionEn : sectionZh;
-  const subtitle = isEnglishLanguage() ? localizedProductNote(resolvedProduct) : titleEn;
+  const subtitle = isEnglishLanguage()
+    ? localizedProductNote(resolvedProduct)
+    : resolvedProduct.status === 'inquiry' && resolvedProduct.note
+      ? resolvedProduct.note.split('/')[0].trim()
+      : titleEn;
   const price = resolvedProduct.price || '';
   const displayPrice = formatPriceForCurrency(price);
   const cartKey = getProductCartKey(resolvedProduct, sectionKey);
