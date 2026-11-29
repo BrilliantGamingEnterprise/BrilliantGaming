@@ -763,7 +763,13 @@ const categories = {
         image: 'assets/images/games/go.jpg',
         detailArt: 'assets/images/games/go2.jpg',
         products: [
-                { title: '14500 金币', en: '14,500 PokéCoins', price: 'RM 145.00', note: 'BEST VALUE 推荐 / PokéCoins Top-Up' }
+          { title: '110 宝可币', en: '110 PokéCoins', price: 'RM 1.90', webStoreBonus: 10, note: '100 + 网页赠送 10 / 100 + 10 Web Store bonus' },
+          { title: '600 宝可币', en: '600 PokéCoins', price: 'RM 9.90', webStoreBonus: 50, note: '550 + 网页赠送 50 / 550 + 50 Web Store bonus' },
+          { title: '1,300 宝可币', en: '1,300 PokéCoins', price: 'RM 18.90', webStoreBonus: 100, note: '1,200 + 网页赠送 100 / 1,200 + 100 Web Store bonus' },
+          { title: '2,700 宝可币', en: '2,700 PokéCoins', price: 'RM 37.90', webStoreBonus: 200, note: '2,500 + 网页赠送 200 / 2,500 + 200 Web Store bonus' },
+          { title: '5,600 宝可币', en: '5,600 PokéCoins', price: 'RM 76.90', webStoreBonus: 400, note: '5,200 + 网页赠送 400 / 5,200 + 400 Web Store bonus' },
+          { title: '14500 金币', en: '14,500 PokéCoins', price: 'RM 150.00', note: '登入充值 / Login Top-Up' },
+          { title: '15,500 宝可币', en: '15,500 PokéCoins', price: 'RM 150.00', webStoreBonus: 1000, note: '14,500 + 网页赠送 1,000 / 14,500 + 1,000 Web Store bonus' }
         ]
       },
 

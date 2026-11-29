@@ -23,7 +23,7 @@ globalThis.BGE_CATALOG_META = Object.freeze({
     "intl/delta-force-global-pc": "2026-09-20",
     "intl/mobile-legends": "2026-07-15",
     "intl/valorant": "2026-07-21",
-    "intl/pokemon-go": "2026-07-15",
+    "intl/pokemon-go": "2026-11-29",
     "intl/last-war-survival": "2026-09-24",
     "intl/kingshot": "2026-09-24",
     "intl/whiteout-survival": "2026-09-24",

@@ -2380,6 +2380,13 @@ const compactProductReferenceCrops = new Map([
     `valorant:${amount} VP`, { image: 'vp.png', width: 150, height: 150, viewBox: '23 23 104 104', lightBacking: true }
   ]),
   // The supplied store reference uses the same voucher art for all six tiers.
+  ...[
+    ['110', 110, '278 397 470 410'], ['600', 600, '73 146 877 777'],
+    ['1,300', 1300, '43 17 940 990'], ['2,700', 2700, '56 10 914 1005'],
+    ['5,600', 5600, '5 27 1015 991'], ['15,500', 15500, '0 170 1024 823']
+  ].map(([title, amount, viewBox]) => [`pokemon-go:${title} 宝可币`, {
+    image: `pokecoin-${amount}.webp`, width: 1024, height: 1024, viewBox
+  }]),
   ...['68 + 7 金券', '98 + 12 金券', '128 + 20 金券', '198 + 32 金券', '328 + 62 金券', '648 + 142 金券']
     .map(title => [`shan-jiang-sanguo:${title}`, { image: 'voucher-reference.png', width: 533, height: 705, viewBox: '80 32 90 90' }]),
   // Official Android top-up guide (towerofsaviors.com): crop only the blue Magic Stone art, not prices or offers.
@@ -2627,6 +2634,9 @@ function makeProductCard(product, gameId = '', section = null, sectionKey = '', 
     const base = Number(amount).toLocaleString('en-MY');
     cardTitle = `${base} ${isEnglishLanguage() ? 'Star Diamonds' : '星钻'}`;
     cardDetail = bonus ? (isEnglishLanguage() ? `${base} + ${bonus} bonus` : `${base} + 赠送 ${bonus}`) : '';
+  if (gameId === 'pokemon-go' && resolvedProduct.note && !isEnglishLanguage()) {
+    cardDetail = resolvedProduct.note.split('/')[0].trim();
+  }
   } else if (gameId === 'wangzhe-rongyao-shijie' && resolvedProduct.officialJingpoBonus) {
     const bonus = resolvedProduct.officialJingpoBonus;
     cardDetail = isEnglishLanguage()
