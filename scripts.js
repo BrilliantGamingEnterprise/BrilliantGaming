@@ -2625,6 +2625,9 @@ function makeProductCard(product, gameId = '', section = null, sectionKey = '', 
     && titleZh.match(/^(\d+) 星钻(?: 赠送 (\d+))?$/);
   let cardTitle = title;
   let cardDetail = subtitle;
+  if (gameId === 'pokemon-go' && resolvedProduct.note && !isEnglishLanguage()) {
+    cardDetail = resolvedProduct.note.split('/')[0].trim();
+  }
   if (tokenParts) {
     const [, amount, bonus] = tokenParts;
     cardTitle = `${amount} ${isEnglishLanguage() ? 'Tokens' : '点券'}`;
@@ -2634,9 +2637,6 @@ function makeProductCard(product, gameId = '', section = null, sectionKey = '', 
     const base = Number(amount).toLocaleString('en-MY');
     cardTitle = `${base} ${isEnglishLanguage() ? 'Star Diamonds' : '星钻'}`;
     cardDetail = bonus ? (isEnglishLanguage() ? `${base} + ${bonus} bonus` : `${base} + 赠送 ${bonus}`) : '';
-  if (gameId === 'pokemon-go' && resolvedProduct.note && !isEnglishLanguage()) {
-    cardDetail = resolvedProduct.note.split('/')[0].trim();
-  }
   } else if (gameId === 'wangzhe-rongyao-shijie' && resolvedProduct.officialJingpoBonus) {
     const bonus = resolvedProduct.officialJingpoBonus;
     cardDetail = isEnglishLanguage()
