@@ -3916,29 +3916,43 @@ body .currency-switch {
   }
 
   .page-home .official-channels-compact .official-channel-grid {
-    display: flex !important;
-    gap: 9px;
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
     padding: 0 14px 5px;
-    overflow-x: auto;
-    scroll-padding-inline: 14px;
-    scroll-snap-type: x proximity;
-    scrollbar-width: none;
-  }
-
-  .page-home .official-channels-compact .official-channel-grid::-webkit-scrollbar {
-    display: none;
   }
 
   .page-home .official-channels-compact .official-channel-card {
+    position: relative;
+    display: grid;
+    align-content: center;
+    gap: 3px;
     min-width: 0;
-    min-height: 108px;
-    flex: 0 0 min(72vw, 230px);
-    padding: 13px 14px;
-    scroll-snap-align: start;
+    min-height: 54px;
+    padding: 8px 43px;
   }
 
   .page-home .official-channels-compact .official-channel-meta {
-    margin-bottom: 9px;
+    position: absolute;
+    inset: 0 10px;
+    margin: 0;
+    pointer-events: none;
+  }
+
+  .page-home .official-channels-compact .official-channel-meta b {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .page-home .official-channels-compact .official-channel-card > strong {
+    margin: 0;
+    font-size: 0.84rem;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
   }
 
   .page-home .official-channels-compact .official-channel-card > p {
@@ -4362,4 +4376,136 @@ html[lang^="en"] .ig-copy-en { display: inline; }
   .instagram-notice-hero { margin-bottom: 16px; border-radius: 12px; }
   .instagram-notice-action { padding: 10px; flex-wrap: wrap; justify-content: center; gap: 8px; }
   .instagram-notice-action .button { min-height: 44px; padding: 10px 14px; font-size: 13px; }
+}
+
+/* Phone-only density; keep the artwork proportions and touch controls intact. */
+@media (max-width: 600px) {
+  body:is(.page-home, .page-category, .page-game) .site-header {
+    min-height: 0 !important;
+    padding-block: 6px !important;
+  }
+
+  body:is(.page-home, .page-category, .page-game) .header-container {
+    row-gap: 6px !important;
+  }
+
+  .page-home .home-news-hero {
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .page-home .directory-home.has-notice-hero .directory-intro {
+    padding: 18px 13px;
+  }
+
+  .page-home .directory-intro h1 {
+    font-size: clamp(1.4rem, 7.3vw, 2rem) !important;
+    line-height: 1.1;
+  }
+
+  .page-home .directory-search {
+    min-height: 52px;
+    padding: 4px 9px;
+  }
+
+  .page-home .directory-search input {
+    font-size: 1rem;
+  }
+
+  .page-home #all-games .games-section-header {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .page-home #all-games .section-title-with-icon {
+    display: flex !important;
+    width: 100% !important;
+    justify-content: center !important;
+    text-align: center;
+  }
+
+  .page-home #all-games .view-all-link {
+    align-self: stretch;
+    margin-inline-start: 0;
+    text-align: center;
+  }
+
+  :is(.page-home, .page-category) .game-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+
+  :is(.page-home, .page-category) .game-card {
+    min-height: 132px !important;
+    padding: 8px !important;
+  }
+
+  :is(.page-home, .page-category) .game-card .game-cover {
+    margin-bottom: 8px !important;
+  }
+
+  :is(.page-home, .page-category) .game-card h3 {
+    display: -webkit-box;
+    font-size: 0.8125rem !important;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+
+  :is(.page-home, .page-category) .game-card p {
+    margin-bottom: 7px !important;
+  }
+
+  :is(.page-home, .page-category) .game-card .tag {
+    max-width: calc(100% - 25px) !important;
+  }
+
+  :is(.page-home, .page-category) .game-card::after {
+    right: 8px !important;
+    bottom: 8px !important;
+    width: 20px !important;
+    height: 20px !important;
+    font-size: 0.75rem !important;
+    line-height: 20px !important;
+  }
+
+  .page-game .game-detail-hero {
+    min-height: 260px !important;
+    padding: 16px 0 32px !important;
+  }
+
+  .page-game .game-detail-hero .back-link {
+    min-height: 44px !important;
+    margin-bottom: 16px !important;
+  }
+
+  .page-game .game-detail-copy h1 {
+    margin-bottom: 8px !important;
+    font-size: clamp(1.65rem, 8vw, 2.05rem) !important;
+    line-height: 1.12 !important;
+    letter-spacing: -0.03em !important;
+    overflow-wrap: anywhere;
+  }
+
+  .page-game .game-detail-copy .game-detail-summary {
+    margin-bottom: 8px !important;
+    font-size: 0.875rem !important;
+  }
+
+  body.page-game .compact-products .product-section-header {
+    padding: 8px 12px !important;
+  }
+
+  body.page-game .compact-products .product-grid {
+    gap: 4px !important;
+    padding: 6px !important;
+  }
+
+  body.page-game .compact-products .product-card[data-product-status] {
+    padding: 5px 8px !important;
+  }
+
+  body.page-game .compact-products .product-card[data-product-status] h3 {
+    font-size: 0.875rem !important;
+  }
 }
