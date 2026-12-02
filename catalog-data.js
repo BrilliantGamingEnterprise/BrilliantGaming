@@ -4,11 +4,11 @@
 const garenaShellPrice = (shells) => `RM ${((shells * 9) / 100).toFixed(2)}`;
 
 const pricePresets = {
-  // 固定名称「雷蛇100美金」：指定八款游戏的 100 美元档位，统一改价只改这一行。
+  // 固定名称「雷蛇100美金」：指定九款游戏的 100 美元档位，统一改价只改这一行。
   // 注意：不是 Razer Gold 点卡，也不包含其他游戏的 100 美元档位。
-  // 完美世界W、仗剑传说、问剑长生、X-Hero、伊莫(Aniimo)、开天、天龙八部2、闪将三国。
+  // 完美世界W、仗剑传说、问剑长生、X-Hero、伊莫(Aniimo)、开天、天龙八部2、闪将三国、Ragnarok: Go。
   // 仅关联 100 美元档位；开天的仙玉、仙云币两种 100 美元商品均使用此项。
-  selectedGamesUsd100: 'RM 380.00',
+  selectedGamesUsd100: 'RM 375.00',
 
   // 固定名称「登入充值100美金」：以下八款游戏共用，不是「雷蛇100美金」。
   // ROOC、Dark War Survival、心动小镇、剑侠情缘、蘑菇传奇、Zombie Wave、逆水寒台服、Lands Of Jails。
@@ -1323,7 +1323,7 @@ const categories = {
         { title: '600 + 30 礼券', en: '600 + 30 Vouchers', price: 'RM 76.00' },
         { title: '900 + 45 礼券', en: '900 + 45 Vouchers', price: 'RM 114.00' },
         { title: '1500 + 75 礼券', en: '1,500 + 75 Vouchers', price: 'RM 190.00' },
-        { title: '3000 + 150 礼券', en: '3,000 + 150 Vouchers', price: 'RM 370.00' }
+        { title: '3000 + 150 礼券', en: '3,000 + 150 Vouchers', pricePreset: 'selectedGamesUsd100' }
       ]
     }
   ]
