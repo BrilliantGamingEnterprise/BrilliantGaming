@@ -38,7 +38,7 @@ globalThis.BGE_CATALOG_META = Object.freeze({
     "intl/sword-of-justice": "2026-10-12",
     "intl/ro-the-new-world": "2026-09-03",
     "intl/arknights-endfield": "2026-07-15",
-    "intl/x-hero-epic-hero": "2026-12-02",
+    "intl/x-hero-epic-hero": "2026-12-03",
     "intl/ragnarok-go": "2026-12-02",
     "intl/ragnarok-origin-classic": "2026-11-18",
     "intl/dark-war-survival": "2026-11-18",

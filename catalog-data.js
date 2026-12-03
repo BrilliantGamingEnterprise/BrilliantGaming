@@ -1291,8 +1291,8 @@ const categories = {
         { title: '500 + 20 红钻', en: '500 + 20 Red Diamonds', price: 'RM 190.00' },
         { title: '1000 + 40 红钻', en: '1,000 + 40 Red Diamonds', pricePreset: 'selectedGamesUsd100' },
         { title: '2000 + 80 红钻', en: '2,000 + 80 Red Diamonds', price: 'RM 740.00' },
-        { title: '4000 + 160 红钻', en: '4,000 + 160 Red Diamonds', price: 'RM 1480.00' },
-        { title: '6000 + 240 红钻', en: '6,000 + 240 Red Diamonds', price: 'RM 2190.00' }
+        { title: '4000 + 160 红钻', en: '4,000 + 160 Red Diamonds', price: 'RM 1560.00' },
+        { title: '6000 + 240 红钻', en: '6,000 + 240 Red Diamonds', price: 'RM 2280.00' }
       ]
     }
   ]
