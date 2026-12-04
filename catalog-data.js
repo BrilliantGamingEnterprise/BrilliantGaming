@@ -10,8 +10,8 @@ const pricePresets = {
   // 仅关联 100 美元档位；开天的仙玉、仙云币两种 100 美元商品均使用此项。
   selectedGamesUsd100: 'RM 375.00',
 
-  // 固定名称「登入充值100美金」：以下八款游戏共用，不是「雷蛇100美金」。
-  // ROOC、Dark War Survival、心动小镇、剑侠情缘、蘑菇传奇、Zombie Wave、逆水寒台服、Lands Of Jails。
+  // 固定名称「登入充值100美金」：以下七款游戏共用，不是「雷蛇100美金」。
+  // ROOC、心动小镇、剑侠情缘、蘑菇传奇、Zombie Wave、逆水寒台服、Lands Of Jails。
   loginTopupUsd100: 'RM 360.00',
 
   // 中国服共用价格：王者荣耀、和平精英、火影忍者、金铲铲等共用的人民币档位。
@@ -812,12 +812,12 @@ const categories = {
       subtitle: 'USD Packages',
       icon: '◆',
       products: [
-        { title: '4.99 美金礼包', en: '4.99 USD Hot Package', price: 'RM 20.00', note: '4.99 USD 进位计算 / Hot Package' },
-        { title: '9.99 美金礼包', en: '9.99 USD Package', price: 'RM 40.00', note: '9.99 USD 进位计算 / USD Package' },
-        { title: '19.99 美金礼包', en: '19.99 USD Package', price: 'RM 80.00', note: '19.99 USD 进位计算 / USD Package' },
-        { title: '24.99 美金礼包', en: '24.99 USD Package', price: 'RM 100.00', note: '24.99 USD 进位计算 / USD Package' },
-        { title: '49.99 美金礼包', en: '49.99 USD Package', price: 'RM 200.00', note: '49.99 USD 进位计算 / USD Package' },
-        { title: '99.99 美金礼包', en: '99.99 USD Package', price: 'RM 400.00', note: '99.99 USD 进位计算 / USD Package' }
+        { title: '4.99 美金礼包', en: '4.99 USD Hot Package', price: 'RM 21.00', note: '4.99 USD 进位计算 / Hot Package' },
+        { title: '9.99 美金礼包', en: '9.99 USD Package', price: 'RM 41.00', note: '9.99 USD 进位计算 / USD Package' },
+        { title: '19.99 美金礼包', en: '19.99 USD Package', price: 'RM 81.00', note: '19.99 USD 进位计算 / USD Package' },
+        { title: '24.99 美金礼包', en: '24.99 USD Package', price: 'RM 102.00', note: '24.99 USD 进位计算 / USD Package' },
+        { title: '49.99 美金礼包', en: '49.99 USD Package', price: 'RM 203.00', note: '49.99 USD 进位计算 / USD Package' },
+        { title: '99.99 美金礼包', en: '99.99 USD Package', price: 'RM 405.00', note: '99.99 USD 进位计算 / USD Package' }
       ]
     }
   ]
@@ -837,12 +837,12 @@ const categories = {
       subtitle: 'USD Packages',
       icon: '◆',
       products: [
-        { title: '4.99 美金礼包', en: '4.99 USD Hot Package', price: 'RM 20.00', note: '4.99 USD 进位计算 / Hot Package' },
-        { title: '9.99 美金礼包', en: '9.99 USD Package', price: 'RM 40.00', note: '9.99 USD 进位计算 / USD Package' },
-        { title: '19.99 美金礼包', en: '19.99 USD Package', price: 'RM 80.00', note: '19.99 USD 进位计算 / USD Package' },
-        { title: '24.99 美金礼包', en: '24.99 USD Package', price: 'RM 100.00', note: '24.99 USD 进位计算 / USD Package' },
-        { title: '49.99 美金礼包', en: '49.99 USD Package', price: 'RM 200.00', note: '49.99 USD 进位计算 / USD Package' },
-        { title: '99.99 美金礼包', en: '99.99 USD Package', price: 'RM 400.00', note: '99.99 USD 进位计算 / USD Package' }
+        { title: '4.99 美金礼包', en: '4.99 USD Hot Package', price: 'RM 21.00', note: '4.99 USD 进位计算 / Hot Package' },
+        { title: '9.99 美金礼包', en: '9.99 USD Package', price: 'RM 41.00', note: '9.99 USD 进位计算 / USD Package' },
+        { title: '19.99 美金礼包', en: '19.99 USD Package', price: 'RM 81.00', note: '19.99 USD 进位计算 / USD Package' },
+        { title: '24.99 美金礼包', en: '24.99 USD Package', price: 'RM 102.00', note: '24.99 USD 进位计算 / USD Package' },
+        { title: '49.99 美金礼包', en: '49.99 USD Package', price: 'RM 203.00', note: '49.99 USD 进位计算 / USD Package' },
+        { title: '99.99 美金礼包', en: '99.99 USD Package', price: 'RM 405.00', note: '99.99 USD 进位计算 / USD Package' }
       ]
     }
   ]
@@ -1365,11 +1365,16 @@ const categories = {
   detailArt: 'assets/images/games/dark-war-survival-detail-16x9.png',
   productSections: [
     {
-      title: '礼包',
-      subtitle: 'Package',
+      title: '美金礼包',
+      subtitle: 'USD Packages',
       icon: '◆',
       products: [
-        { title: '100 美金礼包', en: '100 USD Package', pricePreset: 'loginTopupUsd100', note: '100 美金 / 100 USD Package' }
+        { title: '4.99 美金礼包', en: '4.99 USD Hot Package', price: 'RM 19.00' },
+        { title: '9.99 美金礼包', en: '9.99 USD Package', price: 'RM 38.00' },
+        { title: '19.99 美金礼包', en: '19.99 USD Package', price: 'RM 76.00' },
+        { title: '24.99 美金礼包', en: '24.99 USD Package', price: 'RM 95.00' },
+        { title: '49.99 美金礼包', en: '49.99 USD Package', price: 'RM 190.00' },
+        { title: '99.99 美金礼包', en: '99.99 USD Package', price: 'RM 375.00' }
       ]
     }
   ]
