@@ -25,46 +25,36 @@ const pricePresets = {
   cny50: 'RM 38.00',
   cny68: 'RM 48.00',
   cny98: 'RM 68.00',
-  cny118: 'RM 78.00',
-  cny128: 'RM 84.00',
+  cny118: 'RM 82.00',
+  cny128: 'RM 88.00',
   cny168: 'RM 109.00',
-  cny198: 'RM 128.00',
-  cny328: 'RM 207.00',
-  cny348: 'RM 218.00',
-  cny648: 'RM 405.00',
-  cny898: 'RM 561.00',
-  cny1298: 'RM 811.00',
-  cny1998: 'RM 1225.00',
-
-  // 直播平台共用人民币档位：下方根据 walletExchangeTiers 自动生成，不在这里手动改价。
-  liveCny10: 'RM 10.00',
-  liveCny30: 'RM 24.00',
-  liveCny50: 'RM 38.00',
-  liveCny100: 'RM 67.00',
-  liveCny200: 'RM 132.00',
-  liveCny500: 'RM 330.00',
-  liveCny1000: 'RM 645.00',
-  liveCny2000: 'RM 1280.00',
-  liveCny5000: 'RM 3125.00',
-  liveCny10000: 'RM 6135.00'
+  cny198: 'RM 132.00',
+  cny328: 'RM 218.00',
+  cny348: 'RM 228.00',
+  cny648: 'RM 425.00',
+  cny898: 'RM 585.00',
+  cny1298: 'RM 843.00',
+  cny1998: 'RM 1288.00'
 };
 
-// 微信、支付宝及四个直播平台共用的人民币阶梯汇率。
 // 最终价格 = 人民币金额 ÷ 对应汇率 + 附加费，再向上进位至整 RM。
+// 微信、支付宝、直播平台和中国苹果卡共用的人民币阶梯汇率。
 const walletExchangeTiers = Object.freeze([
-  Object.freeze({ min: 1, max: 299, rate: 1.50, surcharge: 5 }),
-  Object.freeze({ min: 300, max: 499, rate: 1.50, surcharge: 0 }),
-  Object.freeze({ min: 500, max: 999, rate: 1.50, surcharge: 0 }),
-  Object.freeze({ min: 1000, max: 4999, rate: 1.55, surcharge: 0 }),
-  Object.freeze({ min: 5000, max: 9999, rate: 1.56, surcharge: 0 }),
-  Object.freeze({ min: 10000, max: 29999, rate: 1.59, surcharge: 0 }),
-  Object.freeze({ min: 30000, max: null, rate: 1.60, surcharge: 0 })
+  Object.freeze({ min: 1, max: 999, rate: 1.50, surcharge: 5 }),
+  Object.freeze({ min: 1000, max: 2999, rate: 1.50, surcharge: 0 }),
+  Object.freeze({ min: 3000, max: 9999, rate: 1.55, surcharge: 0 }),
+  Object.freeze({ min: 10000, max: 29999, rate: 1.56, surcharge: 0 }),
+  Object.freeze({ min: 30000, max: null, rate: 1.57, surcharge: 0 })
 ]);
 
-// 固定直播档位与自定义金额共用同一套汇率、手续费及向上取整规则。
-for (const amount of [10, 30, 50, 100, 200, 500, 1000, 2000, 5000, 10000]) {
+function formatRmbTopupPrice(amount) {
   const tier = [...walletExchangeTiers].reverse().find((item) => amount >= item.min);
-  pricePresets[`liveCny${amount}`] = `RM ${Math.ceil(amount / tier.rate + tier.surcharge).toFixed(2)}`;
+  return `RM ${Math.ceil(amount / tier.rate + tier.surcharge).toFixed(2)}`;
+}
+
+// 固定直播档位与自定义金额使用相同规则。
+for (const amount of [10, 30, 50, 100, 200, 500, 1000, 2000, 5000, 10000]) {
+  pricePresets[`liveCny${amount}`] = formatRmbTopupPrice(amount);
 }
 
 const categories = {
@@ -2525,20 +2515,20 @@ const categories = {
             subtitle: 'China Apple Gift Card',
             icon: '◆',
             products: [
-              { title: '6 元 苹果卡', en: '6 RMB Apple Card', price: 'RM 6.00', note: '苹果卡充值 / Apple Card Top Up' },
-              { title: '10 元 苹果卡', en: '10 RMB Apple Card', price: 'RM 10.00', note: '苹果卡充值 / Apple Card Top Up' },
-              { title: '30 元 苹果卡', en: '30 RMB Apple Card', price: 'RM 24.00', note: '苹果卡充值 / Apple Card Top Up' },
-              { title: '50 元 苹果卡', en: '50 RMB Apple Card', price: 'RM 37.00', note: '苹果卡充值 / Apple Card Top Up' },
-              { title: '68 元 苹果卡', en: '68 RMB Apple Card', price: 'RM 48.00', note: '苹果卡充值 / Apple Card Top Up' },
-              { title: '100 元 苹果卡', en: '100 RMB Apple Card', price: 'RM 68.00', note: 'HOT 推荐 / Apple Card Top Up' },
-              { title: '200 元 苹果卡', en: '200 RMB Apple Card', price: 'RM 132.00', note: 'HOT 推荐 / Apple Card Top Up' },
-              { title: '330 元 苹果卡', en: '330 RMB Apple Card', price: 'RM 224.00', note: '苹果卡充值 / Apple Card Top Up' },
-              { title: '350 元 苹果卡', en: '350 RMB Apple Card', price: 'RM 237.00', note: '苹果卡充值 / Apple Card Top Up' },
-              { title: '500 元 苹果卡', en: '500 RMB Apple Card', price: 'RM 330.00', note: '苹果卡充值 / Apple Card Top Up' },
-              { title: '648 元 苹果卡', en: '648 RMB Apple Card', price: 'RM 420.00', note: 'HOT 推荐 / Apple Card Top Up' },
-              { title: '900 元 苹果卡', en: '900 RMB Apple Card', price: 'RM 581.00', note: '苹果卡充值 / Apple Card Top Up' },
-              { title: '1000 元 苹果卡', en: '1000 RMB Apple Card', price: 'RM 640.00', note: 'HOT 推荐 / Apple Card Top Up' },
-              { title: '1300 元 苹果卡', en: '1300 RMB Apple Card', price: 'RM 830.00', note: '苹果卡充值 / Apple Card Top Up' }
+              { title: '6 元 苹果卡', en: '6 RMB Apple Card', price: formatRmbTopupPrice(6), note: '苹果卡充值 / Apple Card Top Up' },
+              { title: '10 元 苹果卡', en: '10 RMB Apple Card', price: formatRmbTopupPrice(10), note: '苹果卡充值 / Apple Card Top Up' },
+              { title: '30 元 苹果卡', en: '30 RMB Apple Card', price: formatRmbTopupPrice(30), note: '苹果卡充值 / Apple Card Top Up' },
+              { title: '50 元 苹果卡', en: '50 RMB Apple Card', price: formatRmbTopupPrice(50), note: '苹果卡充值 / Apple Card Top Up' },
+              { title: '68 元 苹果卡', en: '68 RMB Apple Card', price: formatRmbTopupPrice(68), note: '苹果卡充值 / Apple Card Top Up' },
+              { title: '100 元 苹果卡', en: '100 RMB Apple Card', price: formatRmbTopupPrice(100), note: 'HOT 推荐 / Apple Card Top Up' },
+              { title: '200 元 苹果卡', en: '200 RMB Apple Card', price: formatRmbTopupPrice(200), note: 'HOT 推荐 / Apple Card Top Up' },
+              { title: '330 元 苹果卡', en: '330 RMB Apple Card', price: formatRmbTopupPrice(330), note: '苹果卡充值 / Apple Card Top Up' },
+              { title: '350 元 苹果卡', en: '350 RMB Apple Card', price: formatRmbTopupPrice(350), note: '苹果卡充值 / Apple Card Top Up' },
+              { title: '500 元 苹果卡', en: '500 RMB Apple Card', price: formatRmbTopupPrice(500), note: '苹果卡充值 / Apple Card Top Up' },
+              { title: '648 元 苹果卡', en: '648 RMB Apple Card', price: formatRmbTopupPrice(648), note: 'HOT 推荐 / Apple Card Top Up' },
+              { title: '900 元 苹果卡', en: '900 RMB Apple Card', price: formatRmbTopupPrice(900), note: '苹果卡充值 / Apple Card Top Up' },
+              { title: '1000 元 苹果卡', en: '1000 RMB Apple Card', price: formatRmbTopupPrice(1000), note: 'HOT 推荐 / Apple Card Top Up' },
+              { title: '1300 元 苹果卡', en: '1300 RMB Apple Card', price: formatRmbTopupPrice(1300), note: '苹果卡充值 / Apple Card Top Up' }
             ]
           },
           {
@@ -2572,7 +2562,7 @@ for (const game of categories.cn.games) {
   game.productSections.push(tencentIdentityVerificationSection);
 }
 
-// 保留各平台到账比例；自定义金额从询价改为与钱包相同的自动计价。
+// 保留各平台到账比例；自定义金额与固定档位使用同一套直播汇率。
 for (const game of Object.values(categories).flatMap((category) => category.games)) {
   if (!['douyin-live', 'huya-live', 'douyu-live', 'kuaishou-live'].includes(game.id)) continue;
   for (const product of game.productSections.flatMap((section) => section.products)) {

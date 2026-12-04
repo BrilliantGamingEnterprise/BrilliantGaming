@@ -238,76 +238,76 @@
       "updatedAt": "2026-08-04"
     },
     "cn/honor-of-kings-cn": {
-      "fingerprint": "0f33027a412c0a2fe5c1d1e1a80362dc56810d249958bb307d6dea5183ba8e2d",
-      "updatedAt": "2026-11-27"
+      "fingerprint": "b1eab2b6bd0e3cdebadd18fe16b0a6562a26368ee18c86a5b7c528b60888411f",
+      "updatedAt": "2026-12-04"
     },
     "cn/wangzhe-wanxiangqi": {
-      "fingerprint": "bac35156e269a0cd5bfecebbfe16b960a55ab9558ada356067d7babfa3eabe68",
-      "updatedAt": "2026-11-27"
+      "fingerprint": "755af4f63f35af2b0944af235b478ceafdd0e5293af1c07a16c3831aa2d5b79d",
+      "updatedAt": "2026-12-04"
     },
     "cn/peace-elite": {
-      "fingerprint": "3f955b9a06eee9164fec1167afdc05af9b90d7b1ccffca8cb91af2539ba9ce6d",
-      "updatedAt": "2026-11-27"
+      "fingerprint": "1e0a0115e36ee174d84b1e0cb822938f7b5e6fdc946946e07309cee8a9bd1a9a",
+      "updatedAt": "2026-12-04"
     },
     "cn/huoying-renzhe": {
-      "fingerprint": "a92d91c2c89e81d1aa017e0c98066084004e39289df09cedc53ba22ad5a1ee3c",
-      "updatedAt": "2026-11-27"
+      "fingerprint": "bd2fed8fb67d954ddaa33d677d79cdb60c9ff387a0d64e0ed6b66f54e04262ef",
+      "updatedAt": "2026-12-04"
     },
     "cn/jin-chan-chan": {
-      "fingerprint": "67eaef4865d05269e701b907fd64154209dffbff42937baa95cb4dc4e0779cc2",
-      "updatedAt": "2026-11-27"
+      "fingerprint": "a091acd78543138de8d126befe022d593591df50f06697f5ecf50be2926c4a30",
+      "updatedAt": "2026-12-04"
     },
     "cn/luoke-wangguo": {
-      "fingerprint": "a58bc2fd306b301b3fde31ca96ec333c99fc95b272abff958d194dafc93d813f",
-      "updatedAt": "2026-11-27"
+      "fingerprint": "303f14b5508e0b1798410e57584c82f91f631848db7dbb5222f90334505ae1a6",
+      "updatedAt": "2026-12-04"
     },
     "cn/delta-force-cn": {
-      "fingerprint": "545cb477840fe5ee250fa6a05ec03c4565e8780b0f0365765039660c9fcf69ba",
-      "updatedAt": "2026-11-27"
+      "fingerprint": "773c7617972ab845c5234c86aed6999749fcc8e8e9e6c24d568432511030b888",
+      "updatedAt": "2026-12-04"
     },
     "cn/wangzhe-rongyao-shijie": {
-      "fingerprint": "8bbc38a60f78e2fb1bdb9f93799880b793329e942f5bb3bdd7585d73d522fcc2",
-      "updatedAt": "2026-11-27"
+      "fingerprint": "59b3bd648c0e4372c3085afb20c160aa06e9af778b46f1683b8f5c88026f8483",
+      "updatedAt": "2026-12-04"
     },
     "cn/wuwei-qiyue": {
-      "fingerprint": "99acdba6015dd745b6766ac0e38e6e8a6e4997cc11d18f5448940eac673a5dfc",
-      "updatedAt": "2026-11-27"
+      "fingerprint": "1638a10deb2ac552c8a219d67d2867801e51762b2c9d5fe0b2973e75b0446626",
+      "updatedAt": "2026-12-04"
     },
     "cn/yuanmeng-zhixing": {
-      "fingerprint": "9e239f9be47267c3ead8f6271fbcbe0e854a858811850b16c7009c71c89ddffe",
-      "updatedAt": "2026-11-27"
+      "fingerprint": "da733ca636b3ede9f7937c365a8bcf3219af3edc7ca8e442a35265d3e6092dae",
+      "updatedAt": "2026-12-04"
     },
     "live/douyin-live": {
-      "fingerprint": "465d044ff4361e79d31b06e8629b029a2856adf6fd0f96929471d25b17b07cec",
-      "updatedAt": "2026-10-31"
+      "fingerprint": "e67d8911c3057b3fd1c9f3779252dd6a9792e627e98875d4f78146f9b76a4e95",
+      "updatedAt": "2026-12-04"
     },
     "live/huya-live": {
-      "fingerprint": "845928ac6b263a7af456b8d68f0f65bfeaab25e7d0e577fd24d009d617ed1af9",
-      "updatedAt": "2026-10-31"
+      "fingerprint": "70c23f0641028112c93ade38e9ad886a8c9d4bbd29c0dff75945817fbeed8a65",
+      "updatedAt": "2026-12-04"
     },
     "live/douyu-live": {
-      "fingerprint": "dcf4d79e9d178d1bf2d38e74c565ff21bef19b0a21d53ebc3aa9733b9bfccdec",
-      "updatedAt": "2026-10-31"
+      "fingerprint": "7608fee89938be250ff4cfc70166313dcfbf6b04ca34884fda86e4b503134b89",
+      "updatedAt": "2026-12-04"
     },
     "live/kuaishou-live": {
-      "fingerprint": "86a63caf0f0840e4a3065fdd45c20241e47eeefd92b437ad02e971459b6ebdc5",
-      "updatedAt": "2026-10-31"
+      "fingerprint": "2b2383523a0fad8ef35166d168016476dde4c4628c5cdc1acc74ea6b1c78f378",
+      "updatedAt": "2026-12-04"
     },
     "wallet/wechat-rmb-topup": {
-      "fingerprint": "91a5d067b3e807b65c4678773ea0a072de1e7692bae1fa852884f1bb49c60b3a",
-      "updatedAt": "2026-10-24"
+      "fingerprint": "644e835a538c59e3b3aae79b53d851794ff36a876868cced29e611d5d2cb54b5",
+      "updatedAt": "2026-12-04"
     },
     "wallet/alipay-rmb-topup": {
-      "fingerprint": "91a5d067b3e807b65c4678773ea0a072de1e7692bae1fa852884f1bb49c60b3a",
-      "updatedAt": "2026-10-24"
+      "fingerprint": "644e835a538c59e3b3aae79b53d851794ff36a876868cced29e611d5d2cb54b5",
+      "updatedAt": "2026-12-04"
     },
     "cards/razer-gold-top-up-pin": {
       "fingerprint": "2162a17b3dee772e3de5af79e1056bd36c62736390cf291a41cf36eeabd5ef2e",
       "updatedAt": "2026-07-15"
     },
     "cards/china-apple-gift-card": {
-      "fingerprint": "2534b2f2a0ffa2a9dc2c2569397c15b60bb194295382614824adee4044591d54",
-      "updatedAt": "2026-11-25"
+      "fingerprint": "44a211c154f42a4c8e6cd30f8bd7c3428b18f418f0dad47779d8a16bfffa2f70",
+      "updatedAt": "2026-12-04"
     }
   }
 }
