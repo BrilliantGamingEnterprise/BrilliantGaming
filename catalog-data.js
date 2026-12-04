@@ -1937,8 +1937,8 @@ const categories = {
       subtitle: 'Android / iOS Slow Top-Up',
       icon: '◆',
       products: [
-        { title: '1000 点券', en: '1000 点券', price: 'RM 65.00', note: '双系统慢充，到账时间 5 分钟 - 24 小时 / Slow Top-Up' },
-        { title: '2000 点券', en: '2000 点券', price: 'RM 125.00', note: 'HOT 推荐 / 双系统慢充，到账时间 5 分钟 - 24 小时' }
+        { title: '1000 点券', en: '1000 点券', price: 'RM 65.00', note: '双系统慢充，到账时间 5 分钟 - 24 小时 / Slow Top-Up', status: 'soldout' },
+        { title: '2000 点券', en: '2000 点券', price: 'RM 125.00', note: 'HOT 推荐 / 双系统慢充，到账时间 5 分钟 - 24 小时', status: 'soldout' }
       ]
     }
   ]
