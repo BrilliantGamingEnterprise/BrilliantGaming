@@ -2575,6 +2575,59 @@ for (const game of Object.values(categories).flatMap((category) => category.game
   }
 }
 
+// Six standard UID currency packs; login-only bundles and passes are not duplicated.
+const uidCurrencyGameIds = new Set(['genshin', 'honkai-star-rail', 'zenless-zone-zero', 'wuthering-waves']);
+// Official MYR prices for Genshin and ZZZ; the user confirmed HSR and WuWa
+// should use the same prices as ZZZ.
+const zenlessUidPrices = ['RM 4.90', 'RM 19.90', 'RM 59.90', 'RM 129.90', 'RM 199.90', 'RM 399.90'];
+const officialUidCurrencyPrices = {
+  genshin: ['RM 3.90', 'RM 19.90', 'RM 59.90', 'RM 129.90', 'RM 199.90', 'RM 399.90'],
+  'honkai-star-rail': zenlessUidPrices,
+  'zenless-zone-zero': zenlessUidPrices,
+  'wuthering-waves': zenlessUidPrices
+};
+const uidMonthlyPassTitles = {
+  genshin: '空月祝福',
+  'honkai-star-rail': '列车补给凭证',
+  'zenless-zone-zero': '绳网会员',
+  'wuthering-waves': '月相观测卡'
+};
+for (const game of categories.intl.games.filter(({ id }) => uidCurrencyGameIds.has(id))) {
+  const section = game.productSections[0];
+  const currencyTitle = section.title;
+  const currencyEn = ({
+    genshin: 'Genesis Crystals',
+    'honkai-star-rail': 'Oneiric Shards',
+    'zenless-zone-zero': 'Monochrome',
+    'wuthering-waves': 'Lunite'
+  })[game.id];
+  section.id ||= `1-${currencyTitle}`;
+  section.title = `${currencyTitle}·登入充值`;
+  section.subtitle = `${currencyEn} · Login Top-Up`;
+  // Keep existing cart section keys stable for other products.
+  game.productSections.slice(1).forEach((existing, index) => {
+    existing.id ||= `${index + 2}-${existing.title}`;
+  });
+  const prices = officialUidCurrencyPrices[game.id];
+  if (prices) {
+    const monthlyPass = game.productSections.flatMap(({ products }) => products)
+      .find(({ title }) => title === uidMonthlyPassTitles[game.id]);
+    game.productSections.splice(1, 0, {
+      id: 'uid-currency',
+      title: `${currencyTitle}·UID充值`,
+      subtitle: `${currencyEn} · UID Top-Up`,
+      icon: section.icon,
+      products: [
+        ...section.products.slice(0, prices.length).map((product, index) => ({
+          ...product,
+          price: prices[index]
+        })),
+        { ...monthlyPass, price: 'RM 19.90' }
+      ]
+    });
+  }
+}
+
 const homeFeaturedIds = [
   'genshin',
   'honkai-star-rail',

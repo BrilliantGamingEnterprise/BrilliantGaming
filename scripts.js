@@ -999,6 +999,11 @@ function ensureMobileCartDock() {
 }
 
 function updateCartUI() {
+  const cartGame = getGameFromCartContext(cartContext);
+  if (cartGame?.productSections?.some((section) => section.id === 'uid-currency')
+      && document.body.dataset.topupFormType !== getCartTopupFormType(cartGame, cartContext.categoryId)) {
+    renderTopupInfoForm(cartContext.categoryId, cartGame);
+  }
   const count = cart.reduce((sum, item) => sum + item.quantity, 0);
   const total = getCartTotal();
   const mobileDock = ensureMobileCartDock();
@@ -1265,11 +1270,17 @@ function syncTopupConditionalFields(container) {
   });
 }
 
+function getCartTopupFormType(game, categoryId) {
+  if (game?.productSections?.some((section) => section.id === 'uid-currency')
+      && cart.some((item) => item.sectionKey === 'uid-currency')) return 'uid';
+  return getGameTopupFormType(game, categoryId);
+}
+
 function renderTopupInfoForm(categoryId, game) {
   const container = document.getElementById('topupFormContainer');
   if (!container) return;
 
-  const formType = getGameTopupFormType(game, categoryId);
+  const formType = getCartTopupFormType(game, categoryId);
   const config = topupFormConfigs[formType];
 
   if (!config) {
@@ -1943,6 +1954,14 @@ function handleProductCardAction(productCard) {
   }
   if (status === 'inquiry') {
     openProductInquiry(productCard);
+    return;
+  }
+
+  const isUid = productCard.dataset.sectionKey === 'uid-currency';
+  if (cart.some((item) => (item.sectionKey === 'uid-currency') !== isUid)) {
+    showCartToast(isEnglishLanguage()
+      ? 'Please order UID and login top-ups separately.'
+      : 'UID 充值和登入充值请分开下单。');
     return;
   }
 

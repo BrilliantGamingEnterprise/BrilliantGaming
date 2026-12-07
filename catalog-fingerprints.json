@@ -2,20 +2,20 @@
   "version": 1,
   "games": {
     "intl/genshin": {
-      "fingerprint": "f32036fbea5c1415c699b60be5738cd3d09becddd8a6aa5e71aad4f318b53eda",
-      "updatedAt": "2026-10-01"
+      "fingerprint": "b673ef029126c3fae5b588d10cb611f23b72b68feabc89539595ec89b668e720",
+      "updatedAt": "2026-12-07"
     },
     "intl/honkai-star-rail": {
-      "fingerprint": "6896fd6d474e5fdd71881cc1309f153c2e94d1446da3b78e4d69ee52aee6199f",
-      "updatedAt": "2026-11-15"
+      "fingerprint": "b3c2cade9b811f9e54914277ba0e83bb4c7fae0935a89c62157eb7bc578cb9de",
+      "updatedAt": "2026-12-07"
     },
     "intl/zenless-zone-zero": {
-      "fingerprint": "c523308e5e0effc7609c4a84bf940f2ac987e9b7d4b35ffd5a0cb653e5880f8d",
-      "updatedAt": "2026-08-27"
+      "fingerprint": "e4f840cafabe6bbf4571433a28aa1a4d9bf5c6c6af38bf3cad8af8247f3d06e1",
+      "updatedAt": "2026-12-07"
     },
     "intl/wuthering-waves": {
-      "fingerprint": "58fecdfb41ba9a0e04483354d8569c34da40da9aa1aa07f5d3082a8a5a7d5fcf",
-      "updatedAt": "2026-08-27"
+      "fingerprint": "bc81ef2c9a5c56184b545a2659ac24196fce0cacb5d9873385fe4d0e91199e04",
+      "updatedAt": "2026-12-07"
     },
     "intl/tower-of-saviors": {
       "fingerprint": "e3c9946db925bf74cd6b583b7e1ae08ab11022b7a98f32ca781950a445654730",
