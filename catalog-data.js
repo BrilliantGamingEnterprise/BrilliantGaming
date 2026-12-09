@@ -2575,18 +2575,62 @@ for (const game of Object.values(categories).flatMap((category) => category.game
   }
 }
 
-// Six standard UID currency packs; login-only bundles and passes are not duplicated.
-const uidCurrencyGameIds = new Set(['genshin', 'honkai-star-rail', 'zenless-zone-zero', 'wuthering-waves']);
+// Petit Planet follows Genshin's storefront prices, not its bonus quantities.
+{
+  const [currency, extras] = categories.intl.games.find(({ id }) => id === 'genshin').productSections;
+  const passNames = [
+    ['星球培育通行证', 'Planet Nurturing Pass', '30 天月卡 / 30-Day Pass'],
+    ['同伴通行证', 'Companion Pass', '通行证 / Pass'],
+    ['高级同伴通行证', 'Wonder Companion Pass', '高级通行证 / Premium Pass']
+  ];
+  categories.intl.games.push({
+    id: 'petit-planet',
+    name: '星布谷地',
+    detailName: '国际服 · 星布谷地',
+    description: 'Petit Planet',
+    tag: 'Login Top Up',
+    image: 'assets/images/games/petit-planet.png',
+    detailArt: 'assets/images/games/petit-planet.png',
+    productSections: [
+      {
+        title: '星果',
+        subtitle: 'Starberry',
+        icon: '◆',
+        products: [
+          ...[60, 300, 980, 1980, 3280, 6480].map((amount, index) => ({
+            title: `${amount} 星果`,
+            en: `Starberry ×${amount}`,
+            price: currency.products[index].price,
+            note: '星果 / Starberry'
+          })),
+          { title: '60 - 6480 一条龙', en: 'Starberry Full Bundle 60 - 6480', price: currency.products[6].price, note: '六档各一份 / One of each pack' }
+        ]
+      },
+      {
+        title: '其他商品',
+        subtitle: 'Passes',
+        icon: '◆',
+        products: passNames.map(([title, en, note], index) => ({ title, en, note, price: extras.products[index].price }))
+      }
+    ]
+  });
+}
+
+// Six standard UID currency packs plus the monthly pass.
+const uidCurrencyGameIds = new Set(['genshin', 'honkai-star-rail', 'zenless-zone-zero', 'wuthering-waves', 'petit-planet']);
 // Official MYR prices for Genshin and ZZZ; the user confirmed HSR and WuWa
 // should use the same prices as ZZZ.
 const zenlessUidPrices = ['RM 4.90', 'RM 19.90', 'RM 59.90', 'RM 129.90', 'RM 199.90', 'RM 399.90'];
+const genshinUidPrices = ['RM 3.90', ...zenlessUidPrices.slice(1)];
 const officialUidCurrencyPrices = {
-  genshin: ['RM 3.90', 'RM 19.90', 'RM 59.90', 'RM 129.90', 'RM 199.90', 'RM 399.90'],
+  genshin: genshinUidPrices,
+  'petit-planet': genshinUidPrices,
   'honkai-star-rail': zenlessUidPrices,
   'zenless-zone-zero': zenlessUidPrices,
   'wuthering-waves': zenlessUidPrices
 };
 const uidMonthlyPassTitles = {
+  'petit-planet': '星球培育通行证',
   genshin: '空月祝福',
   'honkai-star-rail': '列车补给凭证',
   'zenless-zone-zero': '绳网会员',
@@ -2596,6 +2640,7 @@ for (const game of categories.intl.games.filter(({ id }) => uidCurrencyGameIds.h
   const section = game.productSections[0];
   const currencyTitle = section.title;
   const currencyEn = ({
+    'petit-planet': 'Starberry',
     genshin: 'Genesis Crystals',
     'honkai-star-rail': 'Oneiric Shards',
     'zenless-zone-zero': 'Monochrome',

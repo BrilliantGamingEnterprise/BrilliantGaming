@@ -2005,6 +2005,10 @@ const compactProductIllustrations = new Map([
 // Match artwork to the exact catalog item, never to a similar title in another game.
 // Sources include HoYoverse, SEAGM, Midasbuy, Codashop, and LTGAMES' official top-up center.
 const compactItemArtwork = new Map([
+  ['petit-planet', new Map([
+    ...[60, 300, 980, 1980, 3280, 6480].map((amount) => [`${amount} 星果`, String(amount)]),
+    ['星球培育通行证', 'nurturing-pass']
+  ])],
   // Reusable store illustration, without any rotating character or bonus contents.
   ['pokemon-tcg-pocket', new Map([['礼包', 'gift-box-gold']])],
   // ManaBuy Malaysia NIKKE listing: match jewel base amounts and package names, not its offer terms.
@@ -2452,6 +2456,7 @@ const compactBundleArtwork = new Map([
 
 // Keep the listing/issuer with each local fallback asset so variants remain auditable.
 const compactOfficialAppArtwork = new Set([
+  'petit-planet',
   'age-of-empires-mobile', // https://apps.apple.com/my/app/id6476261995
   'aniimo', // https://apps.apple.com/my/app/id6759098797
   'arena-breakout', // https://apps.apple.com/my/app/id1560765304
