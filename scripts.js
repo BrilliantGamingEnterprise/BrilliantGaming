@@ -2450,6 +2450,7 @@ const compactProductReferenceCrops = new Map([
 
 // Full-bundle thumbnails combine the game's own currency art. They are not separate store SKUs.
 const compactBundleArtwork = new Map([
+  ['petit-planet:60 - 6480 一条龙', ['60', '980', '6480']],
   ['zenless-zone-zero:60 - 6480 一条龙', ['60', '980', '6480']],
   ['wuthering-waves:60 - 6480 一条龙', ['60', '980', '6480']]
 ]);
@@ -2614,7 +2615,9 @@ function makeCompactProductIcon(gameId, titleZh, illustration, fallback = null) 
     return `<span class="compact-product-icon compact-game-icon compact-item-art" aria-hidden="true"${caption ? ` title="${escapeAttribute(caption)}"` : ''}><img src="${escapeAttribute(image)}" alt="" width="38" height="38" loading="lazy" decoding="async"></span>`;
   }
   if ((fallback || illustration) && compactOfficialAppArtwork.has(gameId)) {
-    const image = `assets/images/games/app-icons/${gameId}.webp`;
+    const image = gameId === 'petit-planet'
+      ? 'assets/images/games/petit-planet.png'
+      : `assets/images/games/app-icons/${gameId}.webp`;
     const caption = isEnglishLanguage() ? 'Game app icon' : '游戏官方图标';
     return `<span class="compact-product-icon compact-game-icon" title="${caption}" aria-hidden="true"><img src="${escapeAttribute(image)}" alt="" width="38" height="38" loading="lazy" decoding="async"></span>`;
   }
