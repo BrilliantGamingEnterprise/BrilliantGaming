@@ -2005,6 +2005,14 @@ const compactProductIllustrations = new Map([
 // Match artwork to the exact catalog item, never to a similar title in another game.
 // Sources include HoYoverse, SEAGM, Midasbuy, Codashop, and LTGAMES' official top-up center.
 const compactItemArtwork = new Map([
+  ['arena-breakout-infinite', new Map([
+    ['100 债券', '100'],
+    ['500 + 10 债券', '500'],
+    ['1000 + 40 债券', '1000'],
+    ['2500 + 125 债券', '2500'],
+    ['5000 + 300 债券', '5000'],
+    ['10000 + 800 债券', '10000'],
+  ])],
   ['petit-planet', new Map([
     ...[60, 300, 980, 1980, 3280, 6480].map((amount) => [`${amount} 星果`, String(amount)]),
     ['星球培育通行证', 'nurturing-pass']

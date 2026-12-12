@@ -1705,6 +1705,31 @@ const categories = {
 },
 
 {
+  id: 'arena-breakout-infinite',
+  name: '暗区突围：无限（PC）',
+  detailName: '暗区突围：无限 · PC 国际服',
+  description: 'Arena Breakout: Infinite',
+  keywords: ['暗区PC', '暗区端游', '暗區突圍無限', 'ABI', 'Bonds'],
+  tag: 'Login Top Up',
+  image: 'assets/images/games/arena-breakout-infinite.jpg',
+  detailArt: 'assets/images/games/arena-breakout-infinite.jpg',
+  productSections: [
+    {
+      title: '债券',
+      subtitle: 'Bonds',
+      icon: '◆',
+      products: [
+        { title: '100 债券', en: '100 Bonds', price: 'RM 3.86', status: 'soldout' },
+        { title: '500 + 10 债券', en: '500 + 10 Bonds', price: 'RM 19.48', status: 'soldout' },
+        { title: '1000 + 40 债券', en: '1000 + 40 Bonds', price: 'RM 39.00', status: 'soldout' },
+        { title: '2500 + 125 债券', en: '2500 + 125 Bonds', price: 'RM 97.56', status: 'soldout' },
+        { title: '5000 + 300 债券', en: '5000 + 300 Bonds', price: 'RM 195.16', status: 'soldout' },
+        { title: '10000 + 800 债券', en: '10000 + 800 Bonds', price: 'RM 390.36', status: 'soldout' },
+      ]
+    }
+  ]
+},
+{
   id: 'zhen-de-jiang-shan',
   name: '朕的江山',
   detailName: '朕的江山',
