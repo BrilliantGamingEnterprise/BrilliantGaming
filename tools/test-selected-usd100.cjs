@@ -24,7 +24,11 @@ const targets = {
   'tian-long-ba-bu': ['648 代金券'],
   'shan-jiang-sanguo': ['648 + 142 金券'],
   'ragnarok-go': ['3000 + 150 礼券'],
-  'titan-war': ['1000 + 50 红钻']
+  'kingdom-go': ['9999 + 1499 银票'],
+  'dragonheir-silent-gods': ['7000 龙晶石'],
+  'bleach-soul-resonance': ['6480 付费灵玉'],
+  'titan-war': ['1000 + 50 红钻'],
+  'hero-clash': ['9999 + 1499 红钻']
 };
 const games = (catalog) => Object.values(catalog.categories).flatMap((category) => category.games);
 const products = (game) => game.productSections?.flatMap((section) => section.products) || game.products || [];
@@ -37,7 +41,7 @@ for (const game of games(after)) {
     if (expected) { assert.equal(resolve(after, product), expectedPrice); linked++; }
   }
 }
-assert.equal(linked, 11);
+assert.equal(linked, 15);
 const oldPresets = { ...after.pricePresets }; delete oldPresets.selectedGamesUsd100;
 const previousPresets = { ...before.pricePresets }; delete previousPresets.selectedGamesUsd100;
 delete oldPresets.selectedGamesUsd200;
@@ -48,7 +52,12 @@ for (const oldGame of games(before)) {
   const baseline = structuredClone(oldGame);
   for (const game of [baseline, newGame]) {
     for (const product of products(game)) {
-      if (targets[game.id]?.includes(product.title)) { delete product.price; delete product.pricePreset; }
+      if (targets[game.id]?.includes(product.title)
+          || (game.id === 'wen-jian-chang-sheng' && product.title === '19,999 代金券')
+          || (game.id === 'dragonheir-silent-gods' && product.title === '14000 龙晶石')
+          || (game.id === 'bleach-soul-resonance' && product.title === '12800 付费灵玉')) {
+        delete product.price; delete product.pricePreset;
+      }
     }
   }
   assert.deepEqual(newGame, baseline, `${oldGame.id}: non-target data changed`);
@@ -62,4 +71,4 @@ assert.equal(kai.topupFormType, 'login');
 assert.equal(kai.productSections.length, 3);
 assert.equal(products(kai).length, 19);
 for (const product of products(kai)) assert.match(resolve(after, product), /^RM \d+\.00$/);
-console.log('PASS: 10 games / 11 linked USD100 products; one-price update propagates; other existing tiers unchanged; Kai Tian has 19 products in 3 sections.');
+console.log('PASS: 14 games / 15 linked USD100 products; one-price update propagates; other existing tiers unchanged; Kai Tian has 19 products in 3 sections.');

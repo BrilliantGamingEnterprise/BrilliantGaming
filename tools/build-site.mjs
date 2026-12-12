@@ -176,7 +176,7 @@ function generatedGameHtml(template, categoryId, category, game) {
   };
   let output = template
     .replace('<meta name="viewport" content="width=device-width, initial-scale=1.0" />', '<meta name="viewport" content="width=device-width, initial-scale=1.0" />\n  <base href="../../">')
-    .replace(/(?:catalog-data|scripts)\.js\?v=[^"]+/g, (src) => game.id === 'titan-war' ? src + '-titan-war' : src)
+    .replace(/(?:catalog-data|scripts)\.js\?v=[^"]+/g, (src) => ['titan-war', 'hero-clash', 'kingdom-go', 'eggy-party', 'dragonheir-silent-gods', 'bleach-soul-resonance'].includes(game.id) ? src + '-' + game.id : src)
     .replace(/<title>[^<]*<\/title>/, `<title>${html(serviceName)} - Brilliant Gaming</title>`)
     .replace(/<meta name="description" content="[^"]*" \/>/, `<meta name="description" content="${html(description)}" />`)
     .replace('</head>', `  <link rel="canonical" href="${canonical}">\n  <link rel="alternate" hreflang="zh-Hans" href="${canonical}">\n  <link rel="alternate" hreflang="en" href="${englishUrl}">\n  <link rel="alternate" hreflang="x-default" href="${canonical}">\n  <meta property="og:title" content="${html(serviceName)} - Brilliant Gaming">\n  <meta property="og:description" content="${html(description)}">\n  <meta property="og:url" content="${canonical}">\n  <meta property="og:image" content="${imageUrl}">\n  <script type="application/ld+json">${JSON.stringify(schema).replace(/</g, '\\u003c')}</script>\n</head>`)

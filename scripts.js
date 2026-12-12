@@ -2005,6 +2005,38 @@ const compactProductIllustrations = new Map([
 // Match artwork to the exact catalog item, never to a similar title in another game.
 // Sources include HoYoverse, SEAGM, Midasbuy, Codashop, and LTGAMES' official top-up center.
 const compactItemArtwork = new Map([
+  ['hero-clash', new Map([
+    ['299 + 5 红钻', 'red-diamond'],
+    ['499 + 499 红钻', 'red-diamond'],
+    ['999 + 799 红钻', 'red-diamond'],
+    ['1499 + 799 红钻', 'red-diamond'],
+    ['1999 + 999 红钻', 'red-diamond'],
+    ['2499 + 999 红钻', 'red-diamond'],
+    ['4999 + 1499 红钻', 'red-diamond'],
+    ['9999 + 1499 红钻', 'red-diamond'],
+    ['19999 + 2999 红钻', 'red-diamond'],
+    ['39999 + 5999 红钻', 'red-diamond'],
+  ])],
+  ['bleach-soul-resonance', new Map(
+    [60, 300, 980, 1980, 3280, 6480, 12800].map((amount) => [`${amount} 付费灵玉`, String(amount)])
+  )],
+  ['dragonheir-silent-gods', new Map(
+    [70, 350, 700, 1400, 3500, 7000, 14000].map((amount) => [`${amount} 龙晶石`, String(amount)])
+  )],
+  ['kingdom-go', new Map([
+    ...['299 + 5', '999 + 799', '1499 + 799', '1999 + 999', '4999 + 1499', '9999 + 1499']
+      .map((tier) => [`${tier} 银票`, 'silver-ticket'])
+  ])],
+  // NetEase GamesClub artwork, matched by base coin amount.
+  ['eggy-party', new Map([
+    ['120 + 6 蛋币', '120'],
+    ['300 + 24 蛋币', '300'],
+    ['700 + 57 蛋币', '700'],
+    ['1380 + 144 蛋币', '1380'],
+    ['2080 + 216 蛋币', '2080'],
+    ['3450 + 423 蛋币', '3450'],
+    ['6880 + 903 蛋币', '6880'],
+  ])],
   ['titan-war', new Map([
     ['20 + 1 红钻', 'tier-1'],
     ['50 + 3 红钻', 'tier-1'],

@@ -991,7 +991,7 @@ const categories = {
         { title: '2,998 代金券', en: '2,998 Vouchers', price: 'RM 114.00', note: '代金券充值 / Voucher Top-Up' },
         { title: '4,999 代金券', en: '4,999 Vouchers', price: 'RM 190.00', note: '代金券充值 / Voucher Top-Up' },
         { title: '9,999 代金券', en: '9,999 Vouchers', pricePreset: 'selectedGamesUsd100', note: 'HOT 推荐 / Voucher Top-Up' },
-        { title: '19,999 代金券', en: '19,999 Vouchers', price: 'RM 760.00', note: '代金券充值 / Voucher Top-Up' },
+        { title: '19,999 代金券', en: '19,999 Vouchers', pricePreset: 'selectedGamesUsd200', note: '代金券充值 / Voucher Top-Up' },
         { title: '29,999 代金券', en: '29,999 Vouchers', price: 'RM 1140.00', note: '代金券充值 / Voucher Top-Up' },
         { title: '49,999 代金券', en: '49,999 Vouchers', price: 'RM 1850 .00', note: '代金券充值 / Voucher Top-Up' },
         { title: '99,998 代金券', en: '99,998 Vouchers', price: 'RM 3700.00', note: 'HOT 推荐 / Voucher Top-Up' }
@@ -1758,6 +1758,128 @@ const categories = {
       { title: '1000 + 50 红钻', en: '1000 + 50 Red Diamonds', pricePreset: 'selectedGamesUsd100', note: '服务器 + 角色 ID / Server + Character ID' },
       { title: '2000 + 100 红钻', en: '2000 + 100 Red Diamonds', pricePreset: 'selectedGamesUsd200', note: '服务器 + 角色 ID / Server + Character ID' },
       { title: '4000 + 200 红钻', en: '4000 + 200 Red Diamonds', price: 'RM 1520.00', note: '服务器 + 角色 ID / Server + Character ID' },
+    ]
+  }]
+},
+{
+  id: 'kingdom-go',
+  name: '主公快逃',
+  detailName: '主公快逃 · 港台国际服',
+  description: 'Kingdom Go',
+  keywords: ['主公快逃', '銀票', 'Kingdom Go'],
+  tag: 'UID Top Up',
+  image: 'assets/images/games/kingdom-go.jpg',
+  detailArt: 'assets/images/games/kingdom-go.jpg',
+  productSections: [{
+    title: '银票',
+    subtitle: 'Silver Tickets',
+    icon: '◆',
+    products: [
+      { title: '299 + 5 银票', en: '299 + 5 Silver Tickets', price: 'RM 12.00', note: '官网活动赠送 / Web shop bonus' },
+      { title: '999 + 799 银票', en: '999 + 799 Silver Tickets', price: 'RM 38.00', note: '官网活动赠送 · 限购 1 次 / Web shop bonus · Limit 1' },
+      { title: '1499 + 799 银票', en: '1499 + 799 Silver Tickets', price: 'RM 57.00', note: '官网活动赠送 · 限购 1 次 / Web shop bonus · Limit 1' },
+      { title: '1999 + 999 银票', en: '1999 + 999 Silver Tickets', price: 'RM 76.00', note: '官网活动赠送 · 限购 1 次 / Web shop bonus · Limit 1' },
+      { title: '4999 + 1499 银票', en: '4999 + 1499 Silver Tickets', price: 'RM 190.00', note: '官网活动赠送 · 限购 1 次 / Web shop bonus · Limit 1' },
+      { title: '9999 + 1499 银票', en: '9999 + 1499 Silver Tickets', pricePreset: 'selectedGamesUsd100', note: '官网活动赠送 · 限购 1 次 / Web shop bonus · Limit 1' },
+    ]
+  }]
+},
+{
+  id: 'eggy-party',
+  name: '蛋仔派对国际服',
+  detailName: '国际服 · 蛋仔派对',
+  description: 'Eggy Party Global',
+  keywords: ['蛋仔派对', '蛋仔派對', 'Eggy Party', '蛋币'],
+  tag: 'UID Top Up',
+  image: 'assets/images/games/eggy-party.jpg',
+  detailArt: 'assets/images/games/eggy-party.jpg',
+  productSections: [{
+    title: '蛋币',
+    subtitle: 'Eggy Coins',
+    icon: '◆',
+    products: [
+      { title: '120 + 6 蛋币', en: '120 + 6 Eggy Coins', price: 'RM 8.40', note: 'Global · 玩家 ID 充值 / Player ID Top-Up' },
+      { title: '300 + 24 蛋币', en: '300 + 24 Eggy Coins', price: 'RM 20.00', note: 'Global · 玩家 ID 充值 / Player ID Top-Up' },
+      { title: '700 + 57 蛋币', en: '700 + 57 Eggy Coins', price: 'RM 38.00', note: 'Global · 玩家 ID 充值 / Player ID Top-Up' },
+      { title: '1380 + 144 蛋币', en: '1380 + 144 Eggy Coins', price: 'RM 76.00', note: 'Global · 玩家 ID 充值 / Player ID Top-Up' },
+      { title: '2080 + 216 蛋币', en: '2080 + 216 Eggy Coins', price: 'RM 114.00', note: 'Global · 玩家 ID 充值 / Player ID Top-Up' },
+      { title: '3450 + 423 蛋币', en: '3450 + 423 Eggy Coins', price: 'RM 190.00', note: 'Global · 玩家 ID 充值 / Player ID Top-Up' },
+      { title: '6880 + 903 蛋币', en: '6880 + 903 Eggy Coins', price: 'RM 360.00', note: 'Global · 玩家 ID 充值 / Player ID Top-Up' },
+    ]
+  }]
+},
+{
+  id: 'dragonheir-silent-gods',
+  name: '龙息神迹国际服',
+  detailName: '国际服 · 龙息神迹',
+  description: 'Dragonheir: Silent Gods',
+  keywords: ['龙息神迹', '龍息神跡', 'Dragonheir', '龙晶石'],
+  tag: 'UID Top Up',
+  image: 'assets/images/games/dragonheir-silent-gods.jpg',
+  detailArt: 'assets/images/games/dragonheir-silent-gods.jpg',
+  productSections: [{
+    title: '龙晶石',
+    subtitle: 'Dragon Crystals',
+    icon: '◆',
+    products: [
+      { title: '70 龙晶石', en: '70 Dragon Crystals', price: 'RM 4.50', note: '首充及渠道赠送以结算为准 / First top-up and channel bonuses subject to checkout' },
+      { title: '350 龙晶石', en: '350 Dragon Crystals', price: 'RM 19.00', note: '首充及渠道赠送以结算为准 / First top-up and channel bonuses subject to checkout' },
+      { title: '700 龙晶石', en: '700 Dragon Crystals', price: 'RM 38.00', note: '首充及渠道赠送以结算为准 / First top-up and channel bonuses subject to checkout' },
+      { title: '1400 龙晶石', en: '1400 Dragon Crystals', price: 'RM 76.00', note: '首充及渠道赠送以结算为准 / First top-up and channel bonuses subject to checkout' },
+      { title: '3500 龙晶石', en: '3500 Dragon Crystals', price: 'RM 190.00', note: '首充及渠道赠送以结算为准 / First top-up and channel bonuses subject to checkout' },
+      { title: '7000 龙晶石', en: '7000 Dragon Crystals', pricePreset: 'selectedGamesUsd100', note: '首充及渠道赠送以结算为准 / First top-up and channel bonuses subject to checkout' },
+      { title: '14000 龙晶石', en: '14000 Dragon Crystals', pricePreset: 'selectedGamesUsd200', note: '渠道活动赠送以结算为准 / Channel bonuses subject to checkout' },
+    ]
+  }]
+},
+{
+  id: 'bleach-soul-resonance',
+  name: 'BLEACH：境界刀鸣',
+  detailName: 'BLEACH：境界刀鸣 · Nuverse 版',
+  description: 'BLEACH: Soul Resonance',
+  keywords: ['BLEACH', '境界刀鸣', '境界刀鳴', 'Nuverse', '付费灵玉', '高级灵玉'],
+  tag: 'UID Top Up',
+  image: 'assets/images/games/bleach-soul-resonance.png',
+  detailArt: 'assets/images/games/bleach-soul-resonance.png',
+  productSections: [{
+    title: '付费灵玉',
+    subtitle: 'Premium Spiritual Jade',
+    icon: '◆',
+    products: [
+      { title: '60 付费灵玉', en: '60 Premium Spiritual Jade', price: 'RM 4.50', note: 'Nuverse 版 · 官方额外赠送以结算为准 / Official bonus subject to checkout' },
+      { title: '300 付费灵玉', en: '300 Premium Spiritual Jade', price: 'RM 19.00', note: 'Nuverse 版 · 官方额外赠送以结算为准 / Official bonus subject to checkout' },
+      { title: '980 付费灵玉', en: '980 Premium Spiritual Jade', price: 'RM 57.00', note: 'Nuverse 版 · 官方额外赠送以结算为准 / Official bonus subject to checkout' },
+      { title: '1980 付费灵玉', en: '1980 Premium Spiritual Jade', price: 'RM 114.00', note: 'Nuverse 版 · 官方额外赠送以结算为准 / Official bonus subject to checkout' },
+      { title: '3280 付费灵玉', en: '3280 Premium Spiritual Jade', price: 'RM 190.00', note: 'Nuverse 版 · 官方额外赠送以结算为准 / Official bonus subject to checkout' },
+      { title: '6480 付费灵玉', en: '6480 Premium Spiritual Jade', pricePreset: 'selectedGamesUsd100', note: 'Nuverse 版 · 官方额外赠送以结算为准 / Official bonus subject to checkout' },
+      { title: '12800 付费灵玉', en: '12800 Premium Spiritual Jade', pricePreset: 'selectedGamesUsd200', note: 'Nuverse 版 · 官方额外赠送以结算为准 / Official bonus subject to checkout' },
+    ]
+  }]
+},
+{
+  id: 'hero-clash',
+  name: '超能世界（海外版）',
+  detailName: '超能世界 · Hero Clash 亚洲服',
+  description: 'Hero Clash',
+  keywords: ['超能世界', 'Hero Clash', '红钻'],
+  tag: 'UID Top Up',
+  image: 'assets/images/games/hero-clash.png',
+  detailArt: 'assets/images/games/hero-clash.png',
+  productSections: [{
+    title: '红钻',
+    subtitle: 'Red Diamonds',
+    icon: '◆',
+    products: [
+      { title: '299 + 5 红钻', en: '299 + 5 Red Diamonds', price: 'RM 12.00', note: '官网渠道赠送 / Web shop bonus' },
+      { title: '499 + 499 红钻', en: '499 + 499 Red Diamonds', price: 'RM 19.00', note: '官网活动赠送 · 限购 1 次 / Web shop bonus · Limit 1' },
+      { title: '999 + 799 红钻', en: '999 + 799 Red Diamonds', price: 'RM 38.00', note: '官网活动赠送 · 限购 1 次 / Web shop bonus · Limit 1' },
+      { title: '1499 + 799 红钻', en: '1499 + 799 Red Diamonds', price: 'RM 57.00', note: '官网活动赠送 · 限购 1 次 / Web shop bonus · Limit 1' },
+      { title: '1999 + 999 红钻', en: '1999 + 999 Red Diamonds', price: 'RM 76.00', note: '官网活动赠送 · 限购 1 次 / Web shop bonus · Limit 1' },
+      { title: '2499 + 999 红钻', en: '2499 + 999 Red Diamonds', price: 'RM 95.00', note: '官网活动赠送 · 限购 1 次 / Web shop bonus · Limit 1' },
+      { title: '4999 + 1499 红钻', en: '4999 + 1499 Red Diamonds', price: 'RM 190.00', note: '官网活动赠送 · 限购 1 次 / Web shop bonus · Limit 1' },
+      { title: '9999 + 1499 红钻', en: '9999 + 1499 Red Diamonds', pricePreset: 'selectedGamesUsd100', note: '官网活动赠送 · 限购 1 次 / Web shop bonus · Limit 1' },
+      { title: '19999 + 2999 红钻', en: '19999 + 2999 Red Diamonds', pricePreset: 'selectedGamesUsd200', note: '官网活动赠送 · 限购 1 次 / Web shop bonus · Limit 1' },
+      { title: '39999 + 5999 红钻', en: '39999 + 5999 Red Diamonds', price: 'RM 1520.00', note: '官网活动赠送 · 限购 1 次 / Web shop bonus · Limit 1' },
     ]
   }]
 },
