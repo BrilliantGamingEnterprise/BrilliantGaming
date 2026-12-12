@@ -23,7 +23,8 @@ const targets = {
   'kai-tian': ['6480 + 648 仙玉', '648 仙云币'],
   'tian-long-ba-bu': ['648 代金券'],
   'shan-jiang-sanguo': ['648 + 142 金券'],
-  'ragnarok-go': ['3000 + 150 礼券']
+  'ragnarok-go': ['3000 + 150 礼券'],
+  'titan-war': ['1000 + 50 红钻']
 };
 const games = (catalog) => Object.values(catalog.categories).flatMap((category) => category.games);
 const products = (game) => game.productSections?.flatMap((section) => section.products) || game.products || [];
@@ -36,9 +37,11 @@ for (const game of games(after)) {
     if (expected) { assert.equal(resolve(after, product), expectedPrice); linked++; }
   }
 }
-assert.equal(linked, 10);
+assert.equal(linked, 11);
 const oldPresets = { ...after.pricePresets }; delete oldPresets.selectedGamesUsd100;
 const previousPresets = { ...before.pricePresets }; delete previousPresets.selectedGamesUsd100;
+delete oldPresets.selectedGamesUsd200;
+delete previousPresets.selectedGamesUsd200;
 assert.deepEqual(oldPresets, previousPresets);
 for (const oldGame of games(before)) {
   const newGame = structuredClone(games(after).find((game) => game.id === oldGame.id));
@@ -59,4 +62,4 @@ assert.equal(kai.topupFormType, 'login');
 assert.equal(kai.productSections.length, 3);
 assert.equal(products(kai).length, 19);
 for (const product of products(kai)) assert.match(resolve(after, product), /^RM \d+\.00$/);
-console.log('PASS: 9 games / 10 linked USD100 products; one-price update propagates; other existing tiers unchanged; Kai Tian has 19 products in 3 sections.');
+console.log('PASS: 10 games / 11 linked USD100 products; one-price update propagates; other existing tiers unchanged; Kai Tian has 19 products in 3 sections.');

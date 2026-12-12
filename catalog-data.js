@@ -9,6 +9,11 @@ const pricePresets = {
   // 完美世界W、仗剑传说、问剑长生、X-Hero、伊莫(Aniimo)、开天、天龙八部2、闪将三国、Ragnarok: Go。
   // 仅关联 100 美元档位；开天的仙玉、仙云币两种 100 美元商品均使用此项。
   selectedGamesUsd100: 'RM 375.00',
+  // 雷蛇 200 美金档 = 100 美金统一价 × 2。
+  get selectedGamesUsd200() {
+    const amount = Number(this.selectedGamesUsd100.replace(/^RM\s+/, ''));
+    return `RM ${(amount * 2).toFixed(2)}`;
+  },
 
   // 固定名称「登入充值100美金」：以下七款游戏共用，不是「雷蛇100美金」。
   // ROOC、心动小镇、剑侠情缘、蘑菇传奇、Zombie Wave、逆水寒台服、Lands Of Jails。
@@ -1728,6 +1733,33 @@ const categories = {
       ]
     }
   ]
+},
+{
+  id: 'titan-war',
+  name: '暗影英雄：突袭',
+  detailName: '暗影英雄：突袭 · Titan War',
+  description: 'Titan War',
+  keywords: ['暗影英雄', '暗影英雄突襲', 'Titan War', '红钻'],
+  tag: 'UID Top Up',
+  image: 'assets/images/games/titan-war.jpg',
+  detailArt: 'assets/images/games/titan-war.jpg',
+  productSections: [{
+    title: '红钻',
+    subtitle: 'Red Diamonds',
+    icon: '◆',
+    products: [
+      { title: '20 + 1 红钻', en: '20 + 1 Red Diamonds', price: 'RM 8.00', note: '服务器 + 角色 ID / Server + Character ID' },
+      { title: '50 + 3 红钻', en: '50 + 3 Red Diamonds', price: 'RM 19.00', note: '服务器 + 角色 ID / Server + Character ID' },
+      { title: '100 + 5 红钻', en: '100 + 5 Red Diamonds', price: 'RM 38.00', note: '服务器 + 角色 ID / Server + Character ID' },
+      { title: '150 + 8 红钻', en: '150 + 8 Red Diamonds', price: 'RM 57.00', note: '服务器 + 角色 ID / Server + Character ID' },
+      { title: '200 + 10 红钻', en: '200 + 10 Red Diamonds', price: 'RM 76.00', note: '服务器 + 角色 ID / Server + Character ID' },
+      { title: '250 + 13 红钻', en: '250 + 13 Red Diamonds', price: 'RM 95.00', note: '服务器 + 角色 ID / Server + Character ID' },
+      { title: '500 + 25 红钻', en: '500 + 25 Red Diamonds', price: 'RM 190.00', note: '服务器 + 角色 ID / Server + Character ID' },
+      { title: '1000 + 50 红钻', en: '1000 + 50 Red Diamonds', pricePreset: 'selectedGamesUsd100', note: '服务器 + 角色 ID / Server + Character ID' },
+      { title: '2000 + 100 红钻', en: '2000 + 100 Red Diamonds', pricePreset: 'selectedGamesUsd200', note: '服务器 + 角色 ID / Server + Character ID' },
+      { title: '4000 + 200 红钻', en: '4000 + 200 Red Diamonds', price: 'RM 1520.00', note: '服务器 + 角色 ID / Server + Character ID' },
+    ]
+  }]
 },
 {
   id: 'zhen-de-jiang-shan',

@@ -56,6 +56,7 @@ globalThis.BGE_CATALOG_META = Object.freeze({
     "intl/age-of-empires-mobile": "2026-07-15",
     "intl/arena-breakout": "2026-07-15",
     "intl/arena-breakout-infinite": "2026-12-12",
+    "intl/titan-war": "2026-12-12",
     "intl/zhen-de-jiang-shan": "2026-07-15",
     "intl/astral-guardians-cyber-fantasy": "2026-07-15",
     "intl/goddess-of-victory-nikke": "2026-08-19",

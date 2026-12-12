@@ -2005,6 +2005,18 @@ const compactProductIllustrations = new Map([
 // Match artwork to the exact catalog item, never to a similar title in another game.
 // Sources include HoYoverse, SEAGM, Midasbuy, Codashop, and LTGAMES' official top-up center.
 const compactItemArtwork = new Map([
+  ['titan-war', new Map([
+    ['20 + 1 红钻', 'tier-1'],
+    ['50 + 3 红钻', 'tier-1'],
+    ['100 + 5 红钻', 'tier-2'],
+    ['150 + 8 红钻', 'tier-2'],
+    ['200 + 10 红钻', 'tier-3'],
+    ['250 + 13 红钻', 'tier-3'],
+    ['500 + 25 红钻', 'tier-4'],
+    ['1000 + 50 红钻', 'tier-4'],
+    ['2000 + 100 红钻', 'tier-5'],
+    ['4000 + 200 红钻', 'tier-6'],
+  ])],
   ['arena-breakout-infinite', new Map([
     ['100 债券', '100'],
     ['500 + 10 债券', '500'],
