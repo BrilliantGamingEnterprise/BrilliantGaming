@@ -9,6 +9,10 @@ const pricePresets = {
   // 完美世界W、仗剑传说、问剑长生、X-Hero、伊莫(Aniimo)、开天、天龙八部2、闪将三国、Ragnarok: Go。
   // 仅关联 100 美元档位；开天的仙玉、仙云币两种 100 美元商品均使用此项。
   selectedGamesUsd100: 'RM 375.00',
+  get selectedGamesUsd300() {
+    const amount = Number(this.selectedGamesUsd100.replace(/^RM\s+/, ''));
+    return `RM ${(amount * 3).toFixed(2)}`;
+  },
   // 雷蛇 200 美金档 = 100 美金统一价 × 2。
   get selectedGamesUsd200() {
     const amount = Number(this.selectedGamesUsd100.replace(/^RM\s+/, ''));
@@ -248,12 +252,12 @@ const categories = {
       subtitle: 'Lumin Crystals',
       icon: '◆',
       products: [
-        { title: '60 + 6 辉晶', en: '60 + 6 Lumin Crystals', price: 'RM 21.00', note: '官网充值 / Official Shop Top-Up' },
-        { title: '300 + 30 辉晶', en: '300 + 30 Lumin Crystals', price: 'RM 42.00', note: '官网充值 / Official Shop Top-Up' },
-        { title: '980 + 98 辉晶', en: '980 + 98 Lumin Crystals', price: 'RM 63.00', note: '官网充值 / Official Shop Top-Up' },
-        { title: '1980 + 198 辉晶', en: '1,980 + 198 Lumin Crystals', price: 'RM 126.00', note: '官网充值 / Official Shop Top-Up' },
-        { title: '3280 + 328 辉晶', en: '3,280 + 328 Lumin Crystals', price: 'RM 210.00', note: '官网充值 / Official Shop Top-Up' },
-        { title: '6480 + 648 辉晶', en: '6,480 + 648 Lumin Crystals', pricePreset: 'selectedGamesUsd100', note: '官网充值 / Official Shop Top-Up' }
+        { title: '60 + 6 辉晶', en: '60 + 6 Lumin Crystals', price: 'RM 21.00', note: '官网充值 / Official Shop Top-Up', status: 'soldout' },
+        { title: '300 + 30 辉晶', en: '300 + 30 Lumin Crystals', price: 'RM 42.00', note: '官网充值 / Official Shop Top-Up', status: 'soldout' },
+        { title: '980 + 98 辉晶', en: '980 + 98 Lumin Crystals', price: 'RM 63.00', note: '官网充值 / Official Shop Top-Up', status: 'soldout' },
+        { title: '1980 + 198 辉晶', en: '1,980 + 198 Lumin Crystals', price: 'RM 126.00', note: '官网充值 / Official Shop Top-Up', status: 'soldout' },
+        { title: '3280 + 328 辉晶', en: '3,280 + 328 Lumin Crystals', price: 'RM 210.00', note: '官网充值 / Official Shop Top-Up', status: 'soldout' },
+        { title: '6480 + 648 辉晶', en: '6,480 + 648 Lumin Crystals', pricePreset: 'selectedGamesUsd100', note: '官网充值 / Official Shop Top-Up', status: 'soldout' }
       ]
     },
     {
@@ -261,9 +265,9 @@ const categories = {
       subtitle: 'Passes & Handbook',
       icon: '◆',
       products: [
-        { title: '月度之证', en: 'Monthly Pass', price: 'RM 21.00', note: '官网充值 / Official Shop Top-Up' },
-        { title: '进阶版同行手册', en: 'Advanced Companion Handbook', price: 'RM 42.00', note: '官网充值 / Official Shop Top-Up' },
-        { title: '典藏版同行手册', en: "Collector's Companion Handbook", price: 'RM 84.00', note: '官网充值 / Official Shop Top-Up' }
+        { title: '月度之证', en: 'Monthly Pass', price: 'RM 21.00', note: '官网充值 / Official Shop Top-Up', status: 'soldout' },
+        { title: '进阶版同行手册', en: 'Advanced Companion Handbook', price: 'RM 42.00', note: '官网充值 / Official Shop Top-Up', status: 'soldout' },
+        { title: '典藏版同行手册', en: "Collector's Companion Handbook", price: 'RM 84.00', note: '官网充值 / Official Shop Top-Up', status: 'soldout' }
       ]
     }
   ]
@@ -1881,6 +1885,34 @@ const categories = {
       { title: '19999 + 2999 红钻', en: '19999 + 2999 Red Diamonds', pricePreset: 'selectedGamesUsd200', note: '官网活动赠送 · 限购 1 次 / Web shop bonus · Limit 1' },
       { title: '39999 + 5999 红钻', en: '39999 + 5999 Red Diamonds', price: 'RM 1520.00', note: '官网活动赠送 · 限购 1 次 / Web shop bonus · Limit 1' },
     ]
+  }]
+},
+{
+  id: 'kingdom-w',
+  name: '王国 W：血盟之誓',
+  detailName: '港台澳 · 王国 W：血盟之誓',
+  description: 'Kingdom W',
+  keywords: ['王国W', '王國W', '血盟之誓', 'Kingdom W'],
+  tag: 'Login Top Up',
+  image: 'assets/images/games/kingdom-w.jpg',
+  detailArt: 'assets/images/games/kingdom-w.jpg',
+  productSections: [{
+    title: '美金礼包',
+    subtitle: 'USD Packs',
+    icon: '◆',
+    products: [
+      ['2.99', { price: 'RM 12.00' }],
+      ['4.99', { price: 'RM 19.00' }],
+      ['9.99', { price: 'RM 38.00' }],
+      ['29.99', { price: 'RM 114.00' }],
+      ['49.99', { price: 'RM 190.00' }],
+      ['99.99', { pricePreset: 'selectedGamesUsd100' }],
+      ['299.99', { pricePreset: 'selectedGamesUsd300' }]
+    ].map(([amount, pricing]) => ({
+      title: `${amount} 美金礼包`,
+      en: `USD ${amount} Pack`,
+      ...pricing
+    }))
   }]
 },
 {

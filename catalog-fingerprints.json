@@ -22,8 +22,8 @@
       "updatedAt": "2026-09-18"
     },
     "intl/aniimo": {
-      "fingerprint": "909c392d2b71fb735dd63077cc330d53df86781ccf60a45b81a4d7fc75b9e586",
-      "updatedAt": "2026-12-02"
+      "fingerprint": "848290f351879f489a99f313b96761e65f9e018052f4171a7d2c9b48fd1a33cd",
+      "updatedAt": "2026-12-13"
     },
     "intl/shan-jiang-sanguo": {
       "fingerprint": "7c78b552c9c24b024800c047505ceaa0da8c2355b5946f9e1264af623dc95347",
@@ -244,6 +244,10 @@
     "intl/hero-clash": {
       "fingerprint": "32f5bd2677288cc3e11a233af0fb20e99c7c7b134759bf5a8d83782fb51f2437",
       "updatedAt": "2026-12-12"
+    },
+    "intl/kingdom-w": {
+      "fingerprint": "07046ed7a3128564df014805ab3c84dd04c4a8163d8e101ff26932ddc0f2c02c",
+      "updatedAt": "2026-12-13"
     },
     "intl/zhen-de-jiang-shan": {
       "fingerprint": "bd9e7327a00a8eb0f047393afd9da24f01535022f36ad1e7a8df4a1a6e1ad6d8",
