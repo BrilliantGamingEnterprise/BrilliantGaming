@@ -1888,6 +1888,117 @@ const categories = {
   }]
 },
 {
+  id: 'seven-knights-rebirth',
+  name: '七骑士 Re:BIRTH',
+  detailName: '国际服 · 七骑士 Re:BIRTH',
+  description: 'Seven Knights Re:BIRTH',
+  keywords: ['七骑士', '七騎士', 'Seven Knights', '彩钻', '棱镜', 'Prism'],
+  tag: 'Login Top Up',
+  image: 'assets/images/games/seven-knights-rebirth.jpg',
+  detailArt: 'assets/images/games/seven-knights-rebirth.jpg',
+  productSections: [{
+    title: '彩钻',
+    subtitle: 'Prisms',
+    icon: '◆',
+    products: [
+      { title: '27 彩钻', en: '27 Prisms', price: 'RM 8.00', note: '官网商城 · 登入充值 / Official web shop · Login top-up' },
+      { title: '109 彩钻', en: '109 Prisms', price: 'RM 31.00', note: '官网商城 · 登入充值 / Official web shop · Login top-up' },
+      { title: '273 彩钻', en: '273 Prisms', price: 'RM 76.00', note: '官网商城 · 登入充值 / Official web shop · Login top-up' },
+      { title: '409 彩钻', en: '409 Prisms', price: 'RM 114.00', note: '官网商城 · 登入充值 / Official web shop · Login top-up' },
+      { title: '718 彩钻', en: '718 Prisms', price: 'RM 190.00', note: '官网商城 · 登入充值 / Official web shop · Login top-up' },
+      { title: '990 彩钻', en: '990 Prisms', price: 'RM 266.00', note: '官网商城 · 登入充值 / Official web shop · Login top-up' },
+    ]
+  }]
+},
+{
+  id: 'plants-on-fire',
+  name: '果燃很派',
+  detailName: '国际服 · 果燃很派',
+  description: 'Plants on Fire',
+  keywords: ['果燃很派', '果然很派', 'Plants on Fire', '钻石'],
+  tag: 'Login Top Up',
+  image: 'assets/images/games/plants-on-fire.png',
+  detailArt: 'assets/images/games/plants-on-fire.png',
+  productSections: [{
+    title: '钻石',
+    subtitle: 'Diamonds',
+    icon: '◆',
+    products: [
+      { title: '120 钻石', en: '120 Diamonds', price: 'RM 8.00' },
+      { title: '300 钻石', en: '300 Diamonds', price: 'RM 19.00' },
+      { title: '680 钻石', en: '680 Diamonds', price: 'RM 38.00' },
+      { title: '1280 钻石', en: '1280 Diamonds', price: 'RM 76.00' },
+      { title: '3280 钻石', en: '3280 Diamonds', price: 'RM 190.00' },
+      { title: '6480 钻石', en: '6480 Diamonds', pricePreset: 'selectedGamesUsd100' },
+    ]
+  }, {
+    title: '代金券',
+    subtitle: 'Web Vouchers',
+    icon: '◆',
+    products: [
+      { title: '1 代金券', en: '1 Web Vouchers', price: 'RM 4.50' },
+      { title: '2 代金券', en: '2 Web Vouchers', price: 'RM 8.00' },
+      { title: '3 代金券', en: '3 Web Vouchers', price: 'RM 12.00' },
+      { title: '4 代金券', en: '4 Web Vouchers', price: 'RM 16.00' },
+      { title: '5 代金券', en: '5 Web Vouchers', price: 'RM 19.00' },
+      { title: '7 代金券', en: '7 Web Vouchers', price: 'RM 27.00' },
+      { title: '10 代金券', en: '10 Web Vouchers', price: 'RM 38.00' },
+      { title: '19 代金券', en: '19 Web Vouchers', price: 'RM 73.00' },
+      { title: '20 代金券', en: '20 Web Vouchers', price: 'RM 76.00' },
+      { title: '25 代金券', en: '25 Web Vouchers', price: 'RM 95.00' },
+      { title: '100 + 10 代金券', en: '100 + 10 Web Vouchers', pricePreset: 'selectedGamesUsd100' },
+      { title: '200 + 20 代金券', en: '200 + 20 Web Vouchers', pricePreset: 'selectedGamesUsd200' },
+      { title: '300 + 30 代金券', en: '300 + 30 Web Vouchers', pricePreset: 'selectedGamesUsd300' },
+    ]
+  }, {
+    title: '月卡与通行证',
+    subtitle: 'Memberships & Passes',
+    icon: '◆',
+    products: [
+      { title: '金币月卡', en: 'Gold Membership', price: 'RM 19.00', note: '最多同时生效 3 份 / Up to 3 active' },
+      { title: '高级会员', en: 'Premier Membership', price: 'RM 19.00', note: '最多同时生效 3 份 / Up to 3 active' },
+      { title: 'Magic Fortune赛季荣耀黄金证', en: 'Magic Fortune Glory Gold Pass', price: 'RM 38.00', note: '官网限购 1 次 / Official purchase limit: 1' },
+      { title: 'Magic Fortune赛季荣耀红钻证', en: 'Magic Fortune Glory Ruby Pass', price: 'RM 76.00', note: '官网限购 1 次 / Official purchase limit: 1' },
+      { title: 'Magic Fortune赛季乱斗黄金证', en: 'Magic Fortune Rumble Gold Pass', price: 'RM 38.00', note: '官网限购 1 次 / Official purchase limit: 1' },
+      { title: 'Magic Fortune赛季乱斗红钻证', en: 'Magic Fortune Rumble Ruby Pass', price: 'RM 57.00', note: '官网限购 1 次 / Official purchase limit: 1' },
+    ]
+  }, {
+    title: '网页商店专属礼包',
+    subtitle: 'Web Shop Exclusive Packs',
+    icon: '◆',
+    products: [
+      { title: '专属传说礼包', en: 'Exclusive Legendary Pack', price: 'RM 8.00', note: '官网限购 1 次 / Official purchase limit: 1' },
+      { title: '至尊专属传说礼包', en: 'Supreme Exclusive Legendary Pack', price: 'RM 152.00', note: '官网限购 1 次 / Official purchase limit: 1' },
+      { title: '专属钻石礼包', en: 'Exclusive Diamond Pack', pricePreset: 'selectedGamesUsd200' },
+    ]
+  }]
+},
+{
+  id: 'maplestory-m',
+  name: '枫之谷 M',
+  detailName: '国际服 · 枫之谷 M',
+  description: 'MapleStory M',
+  keywords: ['枫之谷', '楓之谷', '冒险岛 M', 'MapleStory M', '水晶点数'],
+  tag: 'UID Top Up',
+  topupFormType: 'maplestoryMember',
+  image: 'assets/images/games/maplestory-m-products/cover.png',
+  detailArt: 'assets/images/games/maplestory-m-products/cover.png',
+  productSections: [{
+    title: '水晶点数',
+    subtitle: 'Maple M Cash Points (MC)',
+    icon: '◆',
+    products: [
+      { title: '90 水晶点数', en: '90 Maple M Cash Points', price: 'RM 12.00' },
+      { title: '410 水晶点数', en: '410 Maple M Cash Points', price: 'RM 50.00' },
+      { title: '1,590 水晶点数', en: '1,590 Maple M Cash Points', price: 'RM 190.00' },
+      { title: '1,990 水晶点数', en: '1,990 Maple M Cash Points', price: 'RM 228.00' },
+      { title: '3,190 水晶点数', en: '3,190 Maple M Cash Points', pricePreset: 'selectedGamesUsd100' },
+      { title: '6,390 水晶点数', en: '6,390 Maple M Cash Points', pricePreset: 'selectedGamesUsd200' },
+      { title: '9,790 水晶点数', en: '9,790 Maple M Cash Points', price: 'RM 1159.00' }
+    ]
+  }]
+},
+{
   id: 'kingdom-w',
   name: '王国 W：血盟之誓',
   detailName: '港台澳 · 王国 W：血盟之誓',

@@ -606,6 +606,16 @@ const topupFormConfigs = {
       }
     ]
   },
+  maplestoryMember: {
+    badge: 'UID Top Up',
+    title: '充值资料 · 会员代码充值',
+    description: '在游戏内打开「设置 → 账号」查看会员代码，无需提供账号密码。',
+    fields: [
+      { name: 'paymentMethod', label: '付款方式', type: 'select', required: true, options: paymentMethodOptions },
+      { name: 'uid', label: '会员代码 / Member Code', type: 'text', required: true, placeholder: '请输入游戏内的会员代码' },
+      { name: 'server', label: '服务器 / 区服', type: 'text', required: true, placeholder: '请输入所在服务器' }
+    ]
+  },
   live: {
     badge: 'LIVE STREAM',
     title: '充值资料 · 直播平台',
@@ -2005,6 +2015,37 @@ const compactProductIllustrations = new Map([
 // Match artwork to the exact catalog item, never to a similar title in another game.
 // Sources include HoYoverse, SEAGM, Midasbuy, Codashop, and LTGAMES' official top-up center.
 const compactItemArtwork = new Map([
+  ['maplestory-m', new Map(['90', '410', '1,590', '1,990', '3,190', '6,390', '9,790'].map((amount) =>
+    [`${amount} 水晶点数`, amount.replace(',', '')]
+  ))],
+  ['plants-on-fire', new Map([
+    ...[120, 300, 680, 1280, 3280, 6480].map((amount) => [`${amount} 钻石`, String(amount)]),
+    ['1 代金券', 'voucher-1'],
+    ['2 代金券', 'voucher-2'],
+    ['3 代金券', 'voucher-3'],
+    ['4 代金券', 'voucher-4'],
+    ['5 代金券', 'voucher-5'],
+    ['7 代金券', 'voucher-7'],
+    ['10 代金券', 'voucher-10'],
+    ['19 代金券', 'voucher-19'],
+    ['20 代金券', 'voucher-20'],
+    ['25 代金券', 'voucher-25'],
+    ['100 + 10 代金券', 'voucher-100'],
+    ['200 + 20 代金券', 'voucher-200'],
+    ['300 + 30 代金券', 'voucher-300'],
+    ['金币月卡', 'gold-membership'],
+    ['高级会员', 'premier-membership'],
+    ['Magic Fortune赛季荣耀黄金证', 'glory-gold'],
+    ['Magic Fortune赛季荣耀红钻证', 'glory-ruby'],
+    ['Magic Fortune赛季乱斗黄金证', 'rumble-gold'],
+    ['Magic Fortune赛季乱斗红钻证', 'rumble-ruby'],
+    ['专属传说礼包', 'legendary'],
+    ['至尊专属传说礼包', 'supreme-legendary'],
+    ['专属钻石礼包', 'exclusive-diamond'],
+  ])],
+  ['seven-knights-rebirth', new Map(
+    [27, 109, 273, 409, 718, 990].map((amount) => [`${amount} 彩钻`, String(amount)])
+  )],
   ['hero-clash', new Map([
     ['299 + 5 红钻', 'red-diamond'],
     ['499 + 499 红钻', 'red-diamond'],
