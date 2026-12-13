@@ -388,11 +388,66 @@ function getCartItemChineseTitle(item) {
   return cleanTieredExchangeCartTitle(item, String(item?.title || '').split(' / ')[0].trim());
 }
 
-function isSupersededTencentPack(item, gameId) {
-  const title = getCartItemChineseTitle(item);
-  if (gameId === 'wangzhe-rongyao-shijie') return /^(60|180|300|680|980|1980|3280|6480) 碎晶$/.test(title);
-  if (gameId === 'yuanmeng-zhixing') return /^(325|745|1300|2185|3890|7280) 星钻$/.test(title);
-  return false;
+function reconcileCatalogCart(items, game) {
+  const entries = getGameProductEntries(game);
+  let changed = false;
+  const updated = [];
+  for (const item of items) {
+    if (!item || !Number.isSafeInteger(item.quantity) || item.quantity <= 0) {
+      changed = true;
+      continue;
+    }
+    if (String(item.key || '').startsWith('exchange:')) {
+      const [, gameId, amountText] = item.key.split(':');
+      const amount = Number(amountText);
+      const entry = entries.find(({ product, sectionKey }) => sectionKey === (item.sectionKey || '')
+        && product.tieredExchangeAmount && Array.isArray(product.exchangeTiers)
+        && !['soldout', 'paused'].includes(product.status));
+      const result = game?.id === gameId && Number.isFinite(amount) && amount > 0 && entry
+        ? calculateTieredExchange(amount, entry.product.exchangeTiers)
+        : null;
+      if (!result) { changed = true; continue; }
+      const price = `RM ${result.myr.toFixed(2)}`;
+      const key = `exchange:${gameId}:${amount}:${result.rate}:${result.surcharge}`;
+      const cleanTitle = (value) => cleanTieredExchangeCartTitle(item, value);
+      if (item.price !== price || item.key !== key) {
+        updated.push({ ...item, price, key, titleZh: cleanTitle(item.titleZh), titleEn: cleanTitle(item.titleEn) });
+        changed = true;
+      } else updated.push(item);
+      continue;
+    }
+    const savedTitle = getCartItemChineseTitle(item);
+    const title = game?.id === 'pokemon-go' && savedTitle === '14500 金币' ? '14,500 宝可币' : savedTitle;
+    const candidates = entries.filter(({ product, sectionKey }) => product.title === title
+      && (!item.sectionKey || sectionKey === item.sectionKey));
+    const entry = candidates.length === 1 ? candidates[0] : null;
+    if (!entry || getProductStatus(entry.product) !== 'active' || !hasNumericPrice(entry.product.price)) {
+      changed = true;
+      continue;
+    }
+    const { product, sectionKey } = entry;
+    const key = getProductCartKey(product, sectionKey);
+    if (item.price !== product.price || item.key !== key || title !== savedTitle) {
+      updated.push({ ...item, key, price: product.price, titleZh: title,
+        titleEn: englishProductTitle(game.id, product), title: getProductCartTitle(product), sectionKey });
+      changed = true;
+    } else updated.push(item);
+  }
+  return { items: updated, changed };
+}
+
+function refreshCatalogCart() {
+  const result = reconcileCatalogCart(cart, getGameFromCartContext(cartContext));
+  if (!result.changed) return false;
+  cart = result.items;
+  saveCart();
+  return true;
+}
+
+function notifyCatalogCartChanged() {
+  showCartToast(isEnglishLanguage()
+    ? 'Cart updated to current prices and stock. Please review before ordering.'
+    : '购物车已按最新价格和库存更新，请核对后再下单。');
 }
 
 function getCartItemEnglishTitle(item) {
@@ -1474,6 +1529,12 @@ function getOrCreateOrderIdentity() {
 
 function copyCartToClipboard(options = {}) {
   const { openContactAfterCopy = false, requireTopupInfo = false } = options;
+
+  if (refreshCatalogCart()) {
+    updateCartUI();
+    notifyCatalogCartChanged();
+    return;
+  }
 
   if (!cart.length) {
     alert(uiText('cart.emptyCopy'));
@@ -3886,11 +3947,7 @@ function refreshLanguageContent() {
 }
 
 function start() {
-  const hasSupersededPack = cart.some((item) => isSupersededTencentPack(item, cartContext?.gameId));
-  if (hasSupersededPack) {
-    cart = cart.filter((item) => !isSupersededTencentPack(item, cartContext?.gameId));
-    saveCart();
-  }
+  const cartChanged = refreshCatalogCart();
   initCurrencySwitcher();
   updateCartUI();
   updateDailyOrderStatsUI();
@@ -3909,11 +3966,7 @@ function start() {
   }
   initEvents();
   refreshCurrencyDisplay();
-  if (hasSupersededPack) {
-    showCartToast(isEnglishLanguage()
-      ? 'Some packs changed. Please reselect them in the shop.'
-      : '部分商品档位已更新，请重新选择后加入购物车。');
-  }
+  if (cartChanged) notifyCatalogCartChanged();
 }
 
 window.addEventListener('bge:languagechange', refreshLanguageContent);
