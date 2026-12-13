@@ -2495,7 +2495,7 @@ const compactProductReferenceCrops = new Map([
     image: 'official-voucher-reference.png', width: 597, height: 703, viewBox
   }]),
   // Pokémon GO Web Store's XL PokéCoin art; the store-only bonus is not part of our listing.
-  ['pokemon-go:14500 金币', { image: 'pokecoin-cart.webp', width: 384, height: 384, viewBox: '0 63 384 304' }],
+  ['pokemon-go:14,500 宝可币', { image: 'pokecoin-cart.webp', width: 384, height: 384, viewBox: '0 63 384 304' }],
   ...[
     ['110', 110, '278 397 470 410'], ['600', 600, '73 146 877 777'],
     ['1,300', 1300, '43 17 940 990'], ['2,700', 2700, '56 10 914 1005'],
@@ -2754,9 +2754,6 @@ function makeProductCard(product, gameId = '', section = null, sectionKey = '', 
     && titleZh.match(/^(\d+) 星钻(?: 赠送 (\d+))?$/);
   let cardTitle = title;
   let cardDetail = subtitle;
-  if (gameId === 'pokemon-go' && resolvedProduct.note && !isEnglishLanguage()) {
-    cardDetail = resolvedProduct.note.split('/')[0].trim();
-  }
   if (tokenParts) {
     const [, amount, bonus] = tokenParts;
     cardTitle = `${amount} ${isEnglishLanguage() ? 'Tokens' : '点券'}`;

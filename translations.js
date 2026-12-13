@@ -703,7 +703,7 @@
 
   const productEnglish = {
     'pokemon-go': {
-      '14500 金币': '14500 Gold'
+      '14,500 宝可币': '14,500 PokéCoins'
     },
     'tian-long-ba-bu': {
       '重楼链 + 9980 元宝 + 40 万金币': 'Chonglou Necklace + 9,980 Yuanbao + 400,000 Gold',
