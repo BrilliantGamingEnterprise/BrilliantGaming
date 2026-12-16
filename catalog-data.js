@@ -1789,6 +1789,41 @@ const categories = {
   }]
 },
 {
+  id: 'silver-palace',
+  name: '白银之城',
+  detailName: '国际服 · 白银之城',
+  description: 'Silver Palace',
+  keywords: ['白銀之城', '哲人石', 'Silver Palace'],
+  tag: 'Login Top Up',
+  image: 'assets/images/games/silver-palace.jpg',
+  detailArt: 'assets/images/games/silver-palace.jpg',
+  productSections: [{
+    title: '哲人石',
+    subtitle: "Philosopher's Stones",
+    icon: '◆',
+    products: [
+      { title: '60 哲人石', en: "60 Philosopher's Stones", price: 'RM 4.90', note: '登入充值 / Login Top Up' },
+      { title: '300 哲人石', en: "300 Philosopher's Stones", price: 'RM 19.90', note: '登入充值 / Login Top Up' },
+      { title: '980 哲人石', en: "980 Philosopher's Stones", price: 'RM 59.90', note: '登入充值 / Login Top Up' },
+      { title: '1980 哲人石', en: "1980 Philosopher's Stones", price: 'RM 129.90', note: '登入充值 / Login Top Up' },
+      { title: '3280 哲人石', en: "3280 Philosopher's Stones", price: 'RM 199.90', note: '登入充值 / Login Top Up' },
+      { title: '6480 哲人石', en: "6480 Philosopher's Stones", price: 'RM 380.00', note: '登入充值 / Login Top Up' },
+    ]
+  }, {
+    title: '其他商品',
+    subtitle: 'Other Items',
+    icon: '◆',
+    products: [
+      { title: '启幕珍赏', en: "Grand Opening", price: 'RM 4.90', note: '登入充值 / Login Top Up' },
+      { title: '新月的特许（月卡）', en: "Luna's Grace", price: 'RM 19.90', note: '登入充值 / Login Top Up' },
+      { title: '真理的信标', en: "Beacon of Truth", price: 'RM 39.90', note: '登入充值 / Login Top Up' },
+      { title: '真相审视之匣', en: "Verity's Box", price: 'RM 59.90', note: '登入充值 / Login Top Up' },
+      { title: '解谜探真之匣', en: "Puzzler's Box", price: 'RM 59.90', note: '登入充值 / Login Top Up' },
+      { title: '真理的蓝图', en: "Vision of Truth", price: 'RM 79.90', note: '登入充值 / Login Top Up' },
+    ]
+  }]
+},
+{
   id: 'eggy-party',
   name: '蛋仔派对国际服',
   detailName: '国际服 · 蛋仔派对',

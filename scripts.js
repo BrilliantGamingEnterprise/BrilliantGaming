@@ -2139,6 +2139,21 @@ const compactItemArtwork = new Map([
     ['3450 + 423 蛋币', '3450'],
     ['6880 + 903 蛋币', '6880'],
   ])],
+  // Elementa's Silver Palace top-up store, matched by product name.
+  ['silver-palace', new Map([
+    ['60 哲人石', '60'],
+    ['300 哲人石', '300'],
+    ['980 哲人石', '980'],
+    ['1980 哲人石', '1980'],
+    ['3280 哲人石', '3280'],
+    ['6480 哲人石', '6480'],
+    ['启幕珍赏', 'grand-opening'],
+    ['新月的特许（月卡）', 'lunas-grace'],
+    ['真理的信标', 'beacon-of-truth'],
+    ['真相审视之匣', 'verity-box'],
+    ['解谜探真之匣', 'puzzlers-box'],
+    ['真理的蓝图', 'vision-of-truth'],
+  ])],
   ['titan-war', new Map([
     ['20 + 1 红钻', 'tier-1'],
     ['50 + 3 红钻', 'tier-1'],
@@ -2756,7 +2771,8 @@ function makeCompactProductIcon(gameId, titleZh, illustration, fallback = null) 
     return `<span class="compact-product-icon compact-game-icon compact-item-art" aria-hidden="true"><svg width="${(w * scale).toFixed(3)}" height="${(h * scale).toFixed(3)}" viewBox="${reference.viewBox}" focusable="false">${backing}<image href="${escapeAttribute(image)}" width="${reference.width}" height="${reference.height}"></image></svg></span>`;
   }
   if (itemArt && !illustration) {
-    const image = `assets/images/games/${gameId}-products/${itemArt}.png`;
+    const extension = gameId === 'silver-palace' ? 'webp' : 'png';
+    const image = `assets/images/games/${gameId}-products/${itemArt}.${extension}`;
     // LTGAMES cards contain channel-specific bonuses; show only the item artwork.
     const ltCrop = gameId === 'wen-jian-chang-sheng' ? ['21 29 102 69', 23]
       : gameId === 'zhang-jian-chuan-shuo' ? (itemArt.endsWith('-pack') ? ['18 14 108 76', 24] : ['8 17 128 94', 25]) : null;

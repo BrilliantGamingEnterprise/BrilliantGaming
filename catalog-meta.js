@@ -58,6 +58,7 @@ globalThis.BGE_CATALOG_META = Object.freeze({
     "intl/arena-breakout-infinite": "2026-12-12",
     "intl/titan-war": "2026-12-12",
     "intl/kingdom-go": "2026-12-12",
+    "intl/silver-palace": "2026-12-16",
     "intl/eggy-party": "2026-12-12",
     "intl/dragonheir-silent-gods": "2026-12-12",
     "intl/bleach-soul-resonance": "2026-12-12",
