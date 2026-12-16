@@ -86,12 +86,12 @@ const categories = {
             subtitle: 'Genesis Crystal',
             icon: '💎',
             products: [
-              { title: '60 创世结晶', en: '60 Genesis Crystals', price: 'RM 4.00', note: '结晶 / Genesis Crystal' },
-              { title: '300 + 30 创世结晶', en: '300 + 30 Genesis Crystals', price: 'RM 18.00', note: '结晶 / Genesis Crystal' },
-              { title: '980 + 110 创世结晶', en: '980 + 110 Genesis Crystals', price: 'RM 54.00', note: '结晶 / Genesis Crystal' },
-              { title: '1980 + 260 创世结晶', en: '1980 + 260 Genesis Crystals', price: 'RM 105.00', note: '结晶 / Genesis Crystal' },
-              { title: '3280 + 600 创世结晶', en: '3280 + 600 Genesis Crystals', price: 'RM 170.00', note: '结晶 / Genesis Crystal' },
-              { title: '6480 + 1600 创世结晶', en: '6480 + 1600 Genesis Crystals', price: 'RM 320.00', note: '结晶 / Genesis Crystal' },
+              { title: '60 创世结晶', en: '60 Genesis Crystals', price: 'RM 3.80', note: '结晶 / Genesis Crystal' },
+              { title: '300 + 30 创世结晶', en: '300 + 30 Genesis Crystals', price: 'RM 19.00', note: '结晶 / Genesis Crystal' },
+              { title: '980 + 110 创世结晶', en: '980 + 110 Genesis Crystals', price: 'RM 57.00', note: '结晶 / Genesis Crystal' },
+              { title: '1980 + 260 创世结晶', en: '1980 + 260 Genesis Crystals', price: 'RM 114.00', note: '结晶 / Genesis Crystal' },
+              { title: '3280 + 600 创世结晶', en: '3280 + 600 Genesis Crystals', price: 'RM 180.00', note: '结晶 / Genesis Crystal' },
+              { title: '6480 + 1600 创世结晶', en: '6480 + 1600 Genesis Crystals', price: 'RM 350.00', note: '结晶 / Genesis Crystal' },
               { title: '60 - 6480 一条龙', en: 'Full Bundle 60 - 6480 Genesis Crystals', price: 'RM 660.00', note: '一条龙套餐 / Full Bundle' }
             ]
           },
@@ -121,12 +121,12 @@ const categories = {
       subtitle: 'Oneiric Shard',
       icon: '◆',
       products: [
-        { title: '60 古老梦华', en: '60 Oneiric Shards', price: 'RM 4.00', note: '古老梦华 / Oneiric Shard' },
-        { title: '300 + 30 古老梦华', en: '300 + 30 Oneiric Shards', price: 'RM 18.00', note: '古老梦华 / Oneiric Shard' },
-        { title: '980 + 110 古老梦华', en: '980 + 110 Oneiric Shards', price: 'RM 54.00', note: '古老梦华 / Oneiric Shard' },
-        { title: '1980 + 260 古老梦华', en: '1980 + 260 Oneiric Shards', price: 'RM 105.00', note: '古老梦华 / Oneiric Shard' },
-        { title: '3280 + 600 古老梦华', en: '3280 + 600 Oneiric Shards', price: 'RM 170.00', note: '古老梦华 / Oneiric Shard' },
-        { title: '6480 + 1600 古老梦华', en: '6480 + 1600 Oneiric Shards', price: 'RM 320.00', note: '古老梦华 / Oneiric Shard' },
+        { title: '60 古老梦华', en: '60 Oneiric Shards', price: 'RM 3.80', note: '古老梦华 / Oneiric Shard' },
+        { title: '300 + 30 古老梦华', en: '300 + 30 Oneiric Shards', price: 'RM 19.00', note: '古老梦华 / Oneiric Shard' },
+        { title: '980 + 110 古老梦华', en: '980 + 110 Oneiric Shards', price: 'RM 57.00', note: '古老梦华 / Oneiric Shard' },
+        { title: '1980 + 260 古老梦华', en: '1980 + 260 Oneiric Shards', price: 'RM 114.00', note: '古老梦华 / Oneiric Shard' },
+        { title: '3280 + 600 古老梦华', en: '3280 + 600 Oneiric Shards', price: 'RM 180.00', note: '古老梦华 / Oneiric Shard' },
+        { title: '6480 + 1600 古老梦华', en: '6480 + 1600 Oneiric Shards', price: 'RM 350.00', note: '古老梦华 / Oneiric Shard' },
         { title: '60 - 6480 一条龙', en: 'Full Bundle 60 - 6480 Oneiric Shards', price: 'RM 660.00', note: '一条龙套餐 / Full Bundle' }
       ]
     },
@@ -156,12 +156,12 @@ const categories = {
       subtitle: 'Monochrome',
       icon: '◆',
       products: [
-        { title: '60 菲林底片', en: '60 Monochrome', price: 'RM 4.00', note: '菲林底片 / Monochrome' },
-        { title: '300 + 30 菲林底片', en: '300 + 30 Monochrome', price: 'RM 18.00', note: '菲林底片 / Monochrome' },
-        { title: '980 + 110 菲林底片', en: '980 + 110 Monochrome', price: 'RM 54.00', note: '菲林底片 / Monochrome' },
-        { title: '1980 + 260 菲林底片', en: '1980 + 260 Monochrome', price: 'RM 105.00', note: '菲林底片 / Monochrome' },
-        { title: '3280 + 600 菲林底片', en: '3280 + 600 Monochrome', price: 'RM 170.00', note: '菲林底片 / Monochrome' },
-        { title: '6480 + 1600 菲林底片', en: '6480 + 1600 Monochrome', price: 'RM 320.00', note: '菲林底片 / Monochrome' },
+        { title: '60 菲林底片', en: '60 Monochrome', price: 'RM 3.80', note: '菲林底片 / Monochrome' },
+        { title: '300 + 30 菲林底片', en: '300 + 30 Monochrome', price: 'RM 19.00', note: '菲林底片 / Monochrome' },
+        { title: '980 + 110 菲林底片', en: '980 + 110 Monochrome', price: 'RM 57.00', note: '菲林底片 / Monochrome' },
+        { title: '1980 + 260 菲林底片', en: '1980 + 260 Monochrome', price: 'RM 114.00', note: '菲林底片 / Monochrome' },
+        { title: '3280 + 600 菲林底片', en: '3280 + 600 Monochrome', price: 'RM 180.00', note: '菲林底片 / Monochrome' },
+        { title: '6480 + 1600 菲林底片', en: '6480 + 1600 Monochrome', price: 'RM 350.00', note: '菲林底片 / Monochrome' },
         { title: '60 - 6480 一条龙', en: 'Full Bundle 60 - 6480 Monochrome', price: 'RM 660.00', note: '一条龙套餐 / Full Bundle' }
       ]
     },
@@ -191,12 +191,12 @@ const categories = {
       subtitle: 'Lunite',
       icon: '◆',
       products: [
-        { title: '60 月相', en: '60 Lunite', price: 'RM 4.00', note: '月相 / Lunite' },
-        { title: '300 + 30 月相', en: '300 + 30 Lunite', price: 'RM 18.00', note: '月相 / Lunite' },
-        { title: '980 + 110 月相', en: '980 + 110 Lunite', price: 'RM 54.00', note: '月相 / Lunite' },
-        { title: '1980 + 260 月相', en: '1980 + 260 Lunite', price: 'RM 105.00', note: '月相 / Lunite' },
-        { title: '3280 + 600 月相', en: '3280 + 600 Lunite', price: 'RM 170.00', note: '月相 / Lunite' },
-        { title: '6480 + 1600 月相', en: '6480 + 1600 Lunite', price: 'RM 320.00', note: '月相 / Lunite' },
+        { title: '60 月相', en: '60 Lunite', price: 'RM 3.80', note: '月相 / Lunite' },
+        { title: '300 + 30 月相', en: '300 + 30 Lunite', price: 'RM 19.00', note: '月相 / Lunite' },
+        { title: '980 + 110 月相', en: '980 + 110 Lunite', price: 'RM 57.00', note: '月相 / Lunite' },
+        { title: '1980 + 260 月相', en: '1980 + 260 Lunite', price: 'RM 114.00', note: '月相 / Lunite' },
+        { title: '3280 + 600 月相', en: '3280 + 600 Lunite', price: 'RM 180.00', note: '月相 / Lunite' },
+        { title: '6480 + 1600 月相', en: '6480 + 1600 Lunite', price: 'RM 350.00', note: '月相 / Lunite' },
         { title: '60 - 6480 一条龙', en: 'Full Bundle 60 - 6480 Lunite', price: 'RM 660.00', note: '一条龙套餐 / Full Bundle' }
       ]
     },
