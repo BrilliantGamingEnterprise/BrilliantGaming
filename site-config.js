@@ -44,7 +44,7 @@ const promotionSettings = {
       whatsappMessageZh: '你好，我想询问原神国际服充值 6480 送月卡（空月祝福），RM 320 的活动。',
       whatsappMessageEn: 'Hi, I would like the Genshin Impact Global 6480 Genesis Crystals + free Welkin Moon promotion for RM 320.',
       startsAt: '',
-      endsAt: ''
+      endsAt: '2026-12-16T00:00:00+08:00'
     }
   ]
 };
