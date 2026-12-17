@@ -2,19 +2,19 @@
   "version": 1,
   "games": {
     "intl/genshin": {
-      "fingerprint": "129941dbbcd9ff173b0ef74035c10d4315ebd3571e9bef23f377264298f444ae",
+      "fingerprint": "dbf6cfc8bd984355ee02a072ec669bd437a3bb093f6bad3f39210c0efc2db6ac",
       "updatedAt": "2026-12-16"
     },
     "intl/honkai-star-rail": {
-      "fingerprint": "a48dae4fd8012149e2a0867b5b23af19f063824bc0c0406b6546d75e4f77bcfd",
+      "fingerprint": "4ce82cce1b208b188e45fff42eb7155730ac150402072d556d8fc38133187e10",
       "updatedAt": "2026-12-16"
     },
     "intl/zenless-zone-zero": {
-      "fingerprint": "63a0702d2c142f4e5b30569ec765d67ffea531157ecc3ca25ec4600546d8af37",
+      "fingerprint": "4a9427b343ab1d9859754775253548a9b11c0565cd5de0649818e20c12ec7f8b",
       "updatedAt": "2026-12-16"
     },
     "intl/wuthering-waves": {
-      "fingerprint": "e2839ee9e8c72d1b0e4a8f5d80913a0abd7cd96e16bf811b76f92b7f9b0cce5f",
+      "fingerprint": "0de6f5c63089207c60435155930a1bb6f0d7ccf5bda04359b2ec95f5946668bf",
       "updatedAt": "2026-12-16"
     },
     "intl/tower-of-saviors": {
@@ -286,7 +286,7 @@
       "updatedAt": "2026-08-04"
     },
     "intl/petit-planet": {
-      "fingerprint": "7cd0907e1ba6c780f2b4e69cf30a99439ed5fc77ce4737584733b996dce9e919",
+      "fingerprint": "2e50656605915d352e627acdb604dde39677e96c28215340655e0011fc7940c4",
       "updatedAt": "2026-12-16"
     },
     "cn/honor-of-kings-cn": {
