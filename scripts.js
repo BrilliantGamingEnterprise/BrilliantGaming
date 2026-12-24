@@ -2835,6 +2835,10 @@ function makeProductCard(product, gameId = '', section = null, sectionKey = '', 
     const [, amount, bonus] = tokenParts;
     cardTitle = `${amount} ${isEnglishLanguage() ? 'Tokens' : '点券'}`;
     cardDetail = bonus ? (isEnglishLanguage() ? `Bonus +${bonus}` : `额外赠送 +${bonus} 点券`) : '';
+    if (section?.title === '双系统慢充' && resolvedProduct.note) {
+      const [zh, en] = resolvedProduct.note.split(' / ');
+      cardDetail = isEnglishLanguage() ? en || zh : zh;
+    }
   } else if (starParts) {
     const [, amount, bonus] = starParts;
     const base = Number(amount).toLocaleString('en-MY');

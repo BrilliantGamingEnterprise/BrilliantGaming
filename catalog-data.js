@@ -2294,8 +2294,8 @@ const categories = {
       subtitle: 'Android / iOS Slow Top-Up',
       icon: '◆',
       products: [
-        { title: '1000 点券', en: '1000 点券', price: 'RM 65.00', note: '双系统慢充，到账时间 5 分钟 - 24 小时 / Slow Top-Up', status: 'soldout' },
-        { title: '2000 点券', en: '2000 点券', price: 'RM 125.00', note: 'HOT 推荐 / 双系统慢充，到账时间 5 分钟 - 24 小时', status: 'soldout' }
+        { title: '1000 点券', en: '1000 Tokens', price: 'RM 64.00', note: '双系统慢充，预计 30 分钟至 24 小时完成充值 / Slow Top-Up · 30 min – 24 h' },
+        { title: '2000 点券', en: '2000 Tokens', price: 'RM 126.00', note: '双系统慢充，预计 30 分钟至 24 小时完成充值 / Slow Top-Up · 30 min – 24 h' }
       ]
     }
   ]
@@ -2378,8 +2378,8 @@ const categories = {
       subtitle: 'Android / iOS Slow Top-Up',
       icon: '◆',
       products: [
-        { title: '1000 点券', en: '1000 点券', price: 'RM 60.00', note: '双系统慢充，到账时间较慢 / Slow Top-Up', status: 'soldout' },
-        { title: '2000 点券', en: '2000 点券', price: 'RM 120.00', note: 'HOT 推荐 / 双系统慢充，到账时间较慢', status: 'soldout' }
+        { title: '1000 点券', en: '1000 Tokens', price: 'RM 64.00', note: '双系统慢充，预计 30 分钟至 24 小时完成充值 / Slow Top-Up · 30 min – 24 h' },
+        { title: '2000 点券', en: '2000 Tokens', price: 'RM 126.00', note: '双系统慢充，预计 30 分钟至 24 小时完成充值 / Slow Top-Up · 30 min – 24 h' }
       ]
     },
     {
