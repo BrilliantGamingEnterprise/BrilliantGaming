@@ -38,6 +38,7 @@ const promotionSettings = {
   slides: [
     {
       id: 'tencent-slow-topup-rm64-rm126',
+      image: 'assets/images/promotions/tencent-slow-topup-zh-v3.png',
       characterArt: [
         'assets/images/promotions/tencent-slow-libai-official.jpg',
         'assets/images/promotions/tencent-slow-peace-official.jpg'

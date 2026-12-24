@@ -156,10 +156,14 @@
       return `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
     }
 
+    function usesCharacterArt(slide) {
+      return slide.characterArt?.length === 2 && (english ? !slide.imageEn : !slide.image);
+    }
+
     function preloadNextSlide() {
       if (!multipleSlides) return;
       const next = slides[(currentIndex + 1) % slides.length];
-      const sources = next.characterArt || [(english && next.imageEn) || next.image];
+      const sources = usesCharacterArt(next) ? next.characterArt : [(english && next.imageEn) || next.image];
       sources.filter(Boolean).forEach((source) => { new Image().src = source; });
     }
 
@@ -170,7 +174,7 @@
 
       campaignImage.classList.add('is-changing');
       window.setTimeout(() => {
-        const useCharacterArt = slide.characterArt?.length === 2;
+        const useCharacterArt = usesCharacterArt(slide);
         campaignImage.hidden = useCharacterArt;
         campaignArt.hidden = !useCharacterArt;
         if (useCharacterArt) {
