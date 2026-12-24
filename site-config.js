@@ -31,11 +31,24 @@ const currencyFlagClasses = {
 // 填入带马来西亚时区的 ISO 时间，过期项目会自动从轮播中移除。
 const promotionSettings = {
   enabled: true,
-  id: 'homepage-genshin-welkin-2026-12',
+  id: 'homepage-tencent-slow-topup',
   showOncePerSession: true,
   delayMs: 700,
   autoAdvanceMs: 5200,
   slides: [
+    {
+      id: 'tencent-slow-topup-rm64-rm126',
+      characterArt: [
+        'assets/images/promotions/tencent-slow-libai-official.jpg',
+        'assets/images/promotions/tencent-slow-peace-official.jpg'
+      ],
+      altZh: '王者荣耀国服、和平精英双系统慢充优惠：1000 点券 RM 64，2000 点券 RM 126。预计 30 分钟至 24 小时完成充值。点击联系客服确认库存。',
+      altEn: 'Honor of Kings (CN) and Peace Elite slow top-up offer: 1,000 tokens for RM 64 or 2,000 tokens for RM 126. Estimated delivery: 30 minutes to 24 hours. Tap to check availability.',
+      whatsappMessageZh: '你好，我想咨询王者荣耀国服／和平精英的慢充优惠（1000 点券 RM 64／2000 点券 RM 126），请问目前有货吗？',
+      whatsappMessageEn: 'Hi, is the Honor of Kings (CN) / Peace Elite slow top-up offer available (1,000 tokens RM 64 / 2,000 tokens RM 126)?',
+      startsAt: '',
+      endsAt: ''
+    },
     {
       id: 'genshin-6480-welkin-rm320-2026',
       image: 'assets/images/promotions/genshin-6480-welkin-rm320-v2.png',

@@ -120,6 +120,113 @@
   transform: scale(1.008);
 }
 
+.campaign-popup-image[hidden],
+.campaign-character-art[hidden] { display: none; }
+
+.campaign-character-art {
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(ellipse at 55% 104%, #2d2327 0, #111119 41%, #0d111c 75%);
+  text-align: center;
+  color: #fff9ed;
+}
+
+.campaign-character-side {
+  position: absolute;
+  inset-block: 0;
+  width: 39%;
+  overflow: hidden;
+}
+
+.campaign-character-side img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.campaign-character-left {
+  left: 0;
+  width: 32%;
+  background: #92bafa;
+  clip-path: polygon(0 0, 96% 0, 61% 100%, 0 100%);
+}
+.campaign-character-left img {
+  object-position: 37% 45%;
+  clip-path: polygon(0 0, 95% 0, 60% 100%, 0 100%);
+}
+.campaign-character-right {
+  right: 0;
+  width: 34%;
+  background: #f0be81;
+  clip-path: polygon(52% 0, 100% 0, 100% 100%, 7% 100%);
+}
+.campaign-character-right img {
+  position: absolute;
+  inset: 0;
+  object-position: 70% 44%;
+  clip-path: polygon(53% 0, 100% 0, 100% 100%, 8% 100%);
+}
+
+.campaign-character-art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, #090c19a3, transparent 36%),
+    radial-gradient(ellipse at center, transparent 58%, #080a1640);
+}
+
+.campaign-character-copy {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  line-height: 1.18;
+  text-shadow: 0 2px 9px #07090f;
+  font-family: Georgia, "Noto Serif CJK SC", "Songti SC", SimSun, serif;
+}
+
+.campaign-character-copy > * { position: absolute; left: 50%; transform: translateX(-50%); white-space: nowrap; }
+
+.campaign-character-brand {
+  top: 8%;
+  text-transform: uppercase;
+  letter-spacing: .075em;
+  font: 700 3.05cqw/1.2 Georgia, serif;
+  color: #fff8ed;
+}
+
+.campaign-character-title {
+  top: 18%;
+  font-size: 7.15cqw;
+  font-weight: 900;
+  letter-spacing: -.025em;
+  color: #ffe1a7;
+  text-shadow: 0 2px 0 #6b432a, 0 3px 12px #100a06;
+}
+.campaign-character-games { top: 34%; font-size: 2.9cqw; font-weight: 700; }
+.campaign-character-prices { top: 46%; display: grid; grid-template-columns: 1fr 1fr; width: 58%; }
+.campaign-character-prices > div { display: grid; gap: .85cqw; align-content: start; }
+.campaign-character-prices > div + div { border-left: 1px solid #e7ac60; }
+.campaign-character-prices span { font-size: 3.45cqw; font-weight: 700; }
+.campaign-character-prices strong {
+  white-space: nowrap;
+  font: 700 9.1cqw/.98 Georgia, serif;
+  color: #ffdb85;
+  text-shadow: 0 2px 0 #6b411e, 0 0 20px #eda84878;
+}
+.campaign-character-time { top: 75%; font-size: 2.6cqw; font-weight: 700; }
+.campaign-character-action {
+  top: 83%;
+  color: #fff8ed;
+  font-size: 2.65cqw;
+  font-weight: 700;
+}
+
 .campaign-popup-close {
   position: absolute;
   top: 14px;
