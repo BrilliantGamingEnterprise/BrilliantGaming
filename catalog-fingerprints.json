@@ -22,12 +22,12 @@
       "updatedAt": "2026-09-18"
     },
     "intl/aniimo": {
-      "fingerprint": "848290f351879f489a99f313b96761e65f9e018052f4171a7d2c9b48fd1a33cd",
-      "updatedAt": "2026-12-13"
+      "fingerprint": "d2b15216f1f123ee4bc375d34effe1f8334844ba9053a94dc3e351f11e54b2f9",
+      "updatedAt": "2026-12-25"
     },
     "intl/shan-jiang-sanguo": {
-      "fingerprint": "7c78b552c9c24b024800c047505ceaa0da8c2355b5946f9e1264af623dc95347",
-      "updatedAt": "2026-12-02"
+      "fingerprint": "c341fe47146caaeb024d02d69b7cb9a003861bc16f91e58bc161d16a1c345ad6",
+      "updatedAt": "2026-12-25"
     },
     "intl/monster-hunter-outlanders": {
       "fingerprint": "9ed5aca7ad3aad55b6c34f18eb5cb465f8091c658a91c2f402868fe6590151bc",
@@ -110,24 +110,24 @@
       "updatedAt": "2026-08-27"
     },
     "intl/zhang-jian-chuan-shuo": {
-      "fingerprint": "5dfd1de38d71bb4383446d66d1cb58b2e7533fecdc75e487e56f39b27c302f65",
-      "updatedAt": "2026-12-02"
+      "fingerprint": "900471ed6e4be29d3faf58d7d60f397442ba55fe1e62681fc459e6c79cf5874a",
+      "updatedAt": "2026-12-25"
     },
     "intl/kai-tian": {
-      "fingerprint": "32b1d5f7158f0a50fc9f52b2ef5cf116180ff165881c561b7240f0c612f58536",
-      "updatedAt": "2026-12-02"
+      "fingerprint": "16273e12503d8dfb7f046639681104a7567c5dbcdeca43d6f2bac12ede23a8de",
+      "updatedAt": "2026-12-25"
     },
     "intl/wen-jian-chang-sheng": {
-      "fingerprint": "c957ea268d43106bfcae71263608d806f143f41a33a6596feb9d7139e3166ade",
-      "updatedAt": "2026-12-12"
+      "fingerprint": "cbdd726e9268ae7455b638da6d56c20f8fab591659e6e9a235290908be71ddbd",
+      "updatedAt": "2026-12-25"
     },
     "intl/tian-long-ba-bu": {
-      "fingerprint": "97f329bb98e203ea06d9f162aac85e588b174e3ba07128e9d377d5814f8ff44a",
-      "updatedAt": "2026-12-02"
+      "fingerprint": "8ed7909a65488cfbc2b25e8c6fff52af6d41d820bb25c8f589e23b13ea9d6b51",
+      "updatedAt": "2026-12-25"
     },
     "intl/perfect-world-w": {
-      "fingerprint": "637997a324c90ce1f7d0087ce67252785a05abe84abd9f2d8da551cb140d6a64",
-      "updatedAt": "2026-12-02"
+      "fingerprint": "6f4d9802b78f625462145edd3603334e078cc6d9059f9ccc2f5dc674c3101ff8",
+      "updatedAt": "2026-12-25"
     },
     "intl/where-winds-meet": {
       "fingerprint": "7fbcced1342daaf65c39b0fe1c855ce5f3645c31765f851780cbc79517061a8c",
@@ -150,12 +150,12 @@
       "updatedAt": "2026-07-15"
     },
     "intl/x-hero-epic-hero": {
-      "fingerprint": "b0108c962fe2f6b10b19bf2cdcde57aa34aa03067e7f3ac69c55bebfa777102c",
-      "updatedAt": "2026-12-03"
+      "fingerprint": "098d621cdc5c2238be715ed6057704e20f021e72b25ee441820f66f929ca8045",
+      "updatedAt": "2026-12-25"
     },
     "intl/ragnarok-go": {
-      "fingerprint": "a5b1ef91e156c113cb74a99d3ae2a8ad4f736c2f89ce013b1e19039e062d68b7",
-      "updatedAt": "2026-12-02"
+      "fingerprint": "5b9bff53d6270bbed527cf4345e305eb4a94ed83f3e01ce653647347a4b8a7fd",
+      "updatedAt": "2026-12-25"
     },
     "intl/ragnarok-origin-classic": {
       "fingerprint": "eb8eafff5ff33b175f11d08bb7ea9a46d5f86605dbd4c54b1ad23d426bc67296",
@@ -222,12 +222,12 @@
       "updatedAt": "2026-12-12"
     },
     "intl/titan-war": {
-      "fingerprint": "f7dd0c03830bc1a4a73eadb4704fc638b54fe052ba1226a6dce0802fe0067258",
-      "updatedAt": "2026-12-12"
+      "fingerprint": "69a4035521642e39aebb8cfb94a7d0c7f104b3bde7823fb34ac3db23e6d5ffa9",
+      "updatedAt": "2026-12-25"
     },
     "intl/kingdom-go": {
-      "fingerprint": "90b54d9345316190dbfa87d16ea5f137befb252fe157cdb5c1ace42db2fb6e64",
-      "updatedAt": "2026-12-12"
+      "fingerprint": "abbda3f3e27a4618cc4e646fd394515938947aa83b69206954c3292ccf65aa74",
+      "updatedAt": "2026-12-25"
     },
     "intl/silver-palace": {
       "fingerprint": "65921483f03c5e6f72a5b0d4196fcc977dd478ad7a8a045c862d619620bb2db0",
@@ -238,32 +238,32 @@
       "updatedAt": "2026-12-12"
     },
     "intl/dragonheir-silent-gods": {
-      "fingerprint": "252eb1278a962b31ec89b043020bffea88fdb462a9abee678a298ba7296707b1",
-      "updatedAt": "2026-12-12"
+      "fingerprint": "b33b969f8e842d1adb4363bc2d5e2de6eacd73af1b4aa5fd3ab029bbf9985b23",
+      "updatedAt": "2026-12-25"
     },
     "intl/bleach-soul-resonance": {
-      "fingerprint": "478f760d0763aee0b22c3da2cfea5cfd53f6bf511c18f73f250512ec27e50964",
-      "updatedAt": "2026-12-12"
+      "fingerprint": "575d690e2da926c225c3859d75a403bdbd029b984e0a64a49d5974ebf5dc2e74",
+      "updatedAt": "2026-12-25"
     },
     "intl/hero-clash": {
-      "fingerprint": "32f5bd2677288cc3e11a233af0fb20e99c7c7b134759bf5a8d83782fb51f2437",
-      "updatedAt": "2026-12-12"
+      "fingerprint": "d407f372a01324376c59fc58747712e7e19886eeb468eaf405135421bbcf3cb5",
+      "updatedAt": "2026-12-25"
     },
     "intl/seven-knights-rebirth": {
       "fingerprint": "c468dce60ae0931c71037261bbb4bceffb245efaaaeef3605a0dafdd34d641eb",
       "updatedAt": "2026-12-13"
     },
     "intl/plants-on-fire": {
-      "fingerprint": "ac140a3164fa04e169e5f52f53ebca09bed79406ad929cdadb354bc9fe2c0898",
-      "updatedAt": "2026-12-13"
+      "fingerprint": "89ad1b18674d569187ab2f895446c01a440d4441e3e9fab3146170b45b4b7d81",
+      "updatedAt": "2026-12-25"
     },
     "intl/maplestory-m": {
-      "fingerprint": "bbfd64c3615b52e0344866e13be20f552cd1e92a594f4459428ec1d23706ad32",
-      "updatedAt": "2026-12-13"
+      "fingerprint": "11e7ff54ac0c571c805390bb86cfc6c41c7dcc193ec5e01ca97d6b1de2b84b9f",
+      "updatedAt": "2026-12-25"
     },
     "intl/kingdom-w": {
-      "fingerprint": "07046ed7a3128564df014805ab3c84dd04c4a8163d8e101ff26932ddc0f2c02c",
-      "updatedAt": "2026-12-13"
+      "fingerprint": "56622feafac6469f303a4fa0e5ad587a1a0032235b4f4c0eedfba19295af671a",
+      "updatedAt": "2026-12-25"
     },
     "intl/zhen-de-jiang-shan": {
       "fingerprint": "bd9e7327a00a8eb0f047393afd9da24f01535022f36ad1e7a8df4a1a6e1ad6d8",

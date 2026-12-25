@@ -8,7 +8,7 @@ const pricePresets = {
   // 注意：不是 Razer Gold 点卡，也不包含其他游戏的 100 美元档位。
   // 完美世界W、仗剑传说、问剑长生、X-Hero、伊莫(Aniimo)、开天、天龙八部2、闪将三国、Ragnarok: Go。
   // 仅关联 100 美元档位；开天的仙玉、仙云币两种 100 美元商品均使用此项。
-  selectedGamesUsd100: 'RM 375.00',
+  selectedGamesUsd100: 'RM 380.00',
   get selectedGamesUsd300() {
     const amount = Number(this.selectedGamesUsd100.replace(/^RM\s+/, ''));
     return `RM ${(amount * 3).toFixed(2)}`;
