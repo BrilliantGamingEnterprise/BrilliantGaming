@@ -4,10 +4,8 @@
 const garenaShellPrice = (shells) => `RM ${((shells * 9) / 100).toFixed(2)}`;
 
 const pricePresets = {
-  // 固定名称「雷蛇100美金」：指定九款游戏的 100 美元档位，统一改价只改这一行。
+  // 固定名称「雷蛇100美金」：关联的 200 / 300 美元档分别自动乘 2 / 3。
   // 注意：不是 Razer Gold 点卡，也不包含其他游戏的 100 美元档位。
-  // 完美世界W、仗剑传说、问剑长生、X-Hero、伊莫(Aniimo)、开天、天龙八部2、闪将三国、Ragnarok: Go。
-  // 仅关联 100 美元档位；开天的仙玉、仙云币两种 100 美元商品均使用此项。
   selectedGamesUsd100: 'RM 380.00',
   get selectedGamesUsd300() {
     const amount = Number(this.selectedGamesUsd100.replace(/^RM\s+/, ''));
@@ -903,7 +901,7 @@ const categories = {
         { title: '2999 + 140 代金券', en: '2999 + 140 Vouchers', price: 'RM 114.00', note: '代金券充值 / Voucher Top-Up' },
         { title: '4999 + 250 代金券', en: '4999 + 250 Vouchers', price: 'RM 190.00', note: '代金券充值 / Voucher Top-Up' },
         { title: '9999 + 500 代金券', en: '9999 + 500 Vouchers', pricePreset: 'selectedGamesUsd100', note: 'HOT 推荐 / Voucher Top-Up' },
-        { title: '29999 + 1500 代金券', en: '29999 + 1500 Vouchers', price: 'RM 1110.00', note: 'HOT 推荐 / Voucher Top-Up' }
+        { title: '29999 + 1500 代金券', en: '29999 + 1500 Vouchers', pricePreset: 'selectedGamesUsd300', note: 'HOT 推荐 / Voucher Top-Up' }
       ]
     },
     {
@@ -996,7 +994,7 @@ const categories = {
         { title: '4,999 代金券', en: '4,999 Vouchers', price: 'RM 190.00', note: '代金券充值 / Voucher Top-Up' },
         { title: '9,999 代金券', en: '9,999 Vouchers', pricePreset: 'selectedGamesUsd100', note: 'HOT 推荐 / Voucher Top-Up' },
         { title: '19,999 代金券', en: '19,999 Vouchers', pricePreset: 'selectedGamesUsd200', note: '代金券充值 / Voucher Top-Up' },
-        { title: '29,999 代金券', en: '29,999 Vouchers', price: 'RM 1140.00', note: '代金券充值 / Voucher Top-Up' },
+        { title: '29,999 代金券', en: '29,999 Vouchers', pricePreset: 'selectedGamesUsd300', note: '代金券充值 / Voucher Top-Up' },
         { title: '49,999 代金券', en: '49,999 Vouchers', price: 'RM 1850 .00', note: '代金券充值 / Voucher Top-Up' },
         { title: '99,998 代金券', en: '99,998 Vouchers', price: 'RM 3700.00', note: 'HOT 推荐 / Voucher Top-Up' }
       ]
@@ -1026,7 +1024,7 @@ const categories = {
         { title: '328 代金券', en: '328 Vouchers', price: 'RM 190.00' },
         { title: '648 代金券', en: '648 Vouchers', pricePreset: 'selectedGamesUsd100' },
         { title: '998 代金券', en: '998 Vouchers', price: 'RM 570.00' },
-        { title: '1998 代金券', en: '1998 Vouchers', price: 'RM 1110.00' },
+        { title: '1998 代金券', en: '1998 Vouchers', pricePreset: 'selectedGamesUsd300' },
         { title: '2998 代金券', en: '2998 Vouchers', price: 'RM 1665.00' }
       ]
     },
@@ -1036,7 +1034,7 @@ const categories = {
       icon: '◆',
       products: [
         { title: '重楼链 + 9980 元宝 + 40 万金币', en: 'Chong Lou Necklace + 9,980 Ingots + 400,000 Gold', price: 'RM 570.00' },
-        { title: '重楼链 + 19980 元宝 + 45 万金币', en: 'Chong Lou Necklace + 19,980 Ingots + 450,000 Gold', price: 'RM 1140.00' },
+        { title: '重楼链 + 19980 元宝 + 45 万金币', en: 'Chong Lou Necklace + 19,980 Ingots + 450,000 Gold', pricePreset: 'selectedGamesUsd300' },
         { title: '重楼链 + 29980 元宝 + 50 万金币', en: 'Chong Lou Necklace + 29,980 Ingots + 500,000 Gold', price: 'RM 1700.00' }
       ]
     }
@@ -1064,7 +1062,7 @@ const categories = {
         { title: '2999 诸神币 + 198 绑定元宝', en: '2,999 Pantheon Coins + 198 Bound Ingots', price: 'RM 114.00' },
         { title: '4999 诸神币 + 328 绑定元宝', en: '4,999 Pantheon Coins + 328 Bound Ingots', price: 'RM 190.00' },
         { title: '9999 诸神币 + 648 绑定元宝', en: '9,999 Pantheon Coins + 648 Bound Ingots', pricePreset: 'selectedGamesUsd100' },
-        { title: '29999 诸神币 + 1950 绑定元宝', en: '29,999 Pantheon Coins + 1,950 Bound Ingots', price: 'RM 1110.00' }
+        { title: '29999 诸神币 + 1950 绑定元宝', en: '29,999 Pantheon Coins + 1,950 Bound Ingots', pricePreset: 'selectedGamesUsd300' }
       ]
     }
   ]
@@ -1289,7 +1287,7 @@ const categories = {
         { title: '250 + 10 红钻', en: '250 + 10 Red Diamonds', price: 'RM 95.00' },
         { title: '500 + 20 红钻', en: '500 + 20 Red Diamonds', price: 'RM 190.00' },
         { title: '1000 + 40 红钻', en: '1,000 + 40 Red Diamonds', pricePreset: 'selectedGamesUsd100' },
-        { title: '2000 + 80 红钻', en: '2,000 + 80 Red Diamonds', price: 'RM 740.00' },
+        { title: '2000 + 80 红钻', en: '2,000 + 80 Red Diamonds', pricePreset: 'selectedGamesUsd200' },
         { title: '4000 + 160 红钻', en: '4,000 + 160 Red Diamonds', price: 'RM 1560.00' },
         { title: '6000 + 240 红钻', en: '6,000 + 240 Red Diamonds', price: 'RM 2280.00' }
       ]
