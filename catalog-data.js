@@ -2297,6 +2297,18 @@ const categories = {
         { title: '1000 点券', en: '1000 Tokens', price: 'RM 64.00', note: '双系统慢充，预计 30 分钟至 24 小时完成充值 / Slow Top-Up · 30 min – 24 h' },
         { title: '2000 点券', en: '2000 Tokens', price: 'RM 126.00', note: '双系统慢充，预计 30 分钟至 24 小时完成充值 / Slow Top-Up · 30 min – 24 h' }
       ]
+    },
+    {
+      platform: 'shared',
+      title: '皮肤预约',
+      subtitle: 'Skin Preorders',
+      promotionId: 'hok-cn-skin-preorder',
+      icon: '◆',
+      products: [
+        { title: '王昭君 · 无双', en: 'Wang Zhaojun · Flawless', price: 'RM 250.00', note: '皮肤预约 / Skin Preorder' },
+        { title: '瑶 · 珍品传说', en: 'Yao · Premium Legend', price: 'RM 128.00', note: '皮肤预约 / Skin Preorder' },
+        { title: '六耳猕猴 · 传说', en: 'Six-Eared Macaque · Legend', price: 'RM 68.00', note: '皮肤预约 / Skin Preorder' }
+      ]
     }
   ]
 },

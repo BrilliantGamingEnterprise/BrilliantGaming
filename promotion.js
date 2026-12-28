@@ -175,6 +175,7 @@
       campaignImage.classList.add('is-changing');
       window.setTimeout(() => {
         const useCharacterArt = usesCharacterArt(slide);
+        contactLink.dataset.promotionId = slide.id || '';
         campaignImage.hidden = useCharacterArt;
         campaignArt.hidden = !useCharacterArt;
         if (useCharacterArt) {

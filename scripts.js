@@ -2534,7 +2534,12 @@ const compactItemArtwork = new Map([
 
 // View boxes in source artwork; exclude surrounding whitespace, captions and neighboring items.
 const pokeGoldReference = { image: 'poke-gold-reference.png', width: 1149, height: 844 };
+const promotionById = new Map((globalThis.BGE_SITE_CONFIG.promotionSettings?.slides || []).map(slide => [slide.id, slide]));
+const skinPoster = promotionById.get('hok-cn-skin-preorder');
 const compactProductReferenceCrops = new Map([
+  ['honor-of-kings-cn:王昭君 · 无双', { path: 'assets/images/promotions/hok-zhaojun-reference.jpg', width: 1080, height: 549, viewBox: '218 42 160 160' }],
+  ['honor-of-kings-cn:瑶 · 珍品传说', { path: 'assets/images/promotions/hok-yao-reference.jpg', width: 1080, height: 608, viewBox: '364 61 236 236' }],
+  ['honor-of-kings-cn:六耳猕猴 · 传说', { path: skinPoster?.image, width: 1672, height: 941, viewBox: '1244 134 388 388' }],
   ['honkai-star-rail:无名客的荣勋', { image: 'nameless-honor-reference.png', width: 600, height: 250, viewBox: '209 11 190 190' }],
   // The publisher screenshots are used only for their item art, not the reference prices or bonuses.
   ...[
@@ -2909,6 +2914,17 @@ function makeProductCard(product, gameId = '', section = null, sectionKey = '', 
     </article>`;
 }
 
+function makeSectionPromotion(section) {
+  const slide = promotionById.get(section.promotionId);
+  if (!slide?.image) return '';
+  const en = isEnglishLanguage();
+  const message = en ? slide.whatsappMessageEn : slide.whatsappMessageZh;
+  const href = `https://wa.me/${catalogSettings.whatsappNumber}?text=${encodeURIComponent(message)}`;
+  return `<a class="section-promotion" data-promotion-id="${escapeAttribute(slide.id)}" href="${escapeAttribute(href)}" target="_blank" rel="noopener noreferrer">
+    <img src="${escapeAttribute(slide.image)}" alt="${escapeAttribute(en ? slide.altEn : slide.altZh)}" loading="lazy">
+  </a>`;
+}
+
 function makeProductSections(game, platformOverride = '') {
   const compact = compactProductGameIds.has(game.id);
   const international = internationalProductGameIds.has(game.id);
@@ -2942,9 +2958,11 @@ function makeProductSections(game, platformOverride = '') {
     const stylesheet = document.createElement('link');
     stylesheet.id = 'compact-products-style';
     stylesheet.rel = 'stylesheet';
-    stylesheet.href = 'compact-products-preview.css?v=13';
+    stylesheet.href = 'compact-products-preview.css?v=15';
     document.head.append(stylesheet);
   }
+  const promo = new URLSearchParams(window.location.search).get('promo');
+  const initialSection = promo ? Math.max(0, sections.findIndex(({section}) => section.promotionId === promo)) : 0;
   const sectionsMarkup = sections
     .map(({ section, originalIndex }, index) => {
       const sectionTitle = flatProducts ? (isEnglishLanguage() ? 'Top-up products' : '充值商品') : localizedSectionTitle(section);
@@ -2978,13 +2996,14 @@ function makeProductSections(game, platformOverride = '') {
         } : cardContext
       );
       return `
-      <div class="product-section${customAmountProducts.length ? ' product-section-has-custom-amount' : ''}"${compact ? ` id="compact-items-${index}" data-compact-section="${index}"${index ? ' hidden' : ''}` : ''}>
+      <div class="product-section${customAmountProducts.length ? ' product-section-has-custom-amount' : ''}"${compact ? ` id="compact-items-${index}" data-compact-section="${index}"${index !== initialSection ? ' hidden' : ''}` : ''}>
         <div class="product-section-header">
           <h3>
             <span class="product-section-main"><span class="product-section-icon">${section.icon || '◆'}</span>${escapeHtml(sectionTitle)}</span>
             ${sectionSubtitle ? `<span>${escapeHtml(sectionSubtitle)}</span>` : ''}
           </h3>
         </div>
+        ${makeSectionPromotion(section)}
         <div class="product-grid">
           ${regularProducts.map(makeSectionCard).join('')}
         </div>
@@ -3003,7 +3022,7 @@ function makeProductSections(game, platformOverride = '') {
     const label = swift
       ? (isEnglishLanguage() ? 'Fast Top-Up' : '点券快充')
       : localizedSectionTitle(section);
-    return `<button type="button" data-compact-section-tab="${index}" aria-controls="compact-items-${index}" aria-pressed="${index === 0}">
+    return `<button type="button" data-compact-section-tab="${index}" aria-controls="compact-items-${index}" aria-pressed="${index === initialSection}">
         <span class="compact-tab-icon" aria-hidden="true">${slow ? '◷' : swift ? 'ϟ' : '◆'}</span>
         <span>${escapeHtml(label)}</span>
         <span class="compact-tab-count" aria-hidden="true">${section.products?.length || 0}</span>

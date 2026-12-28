@@ -31,11 +31,19 @@ const currencyFlagClasses = {
 // 填入带马来西亚时区的 ISO 时间，过期项目会自动从轮播中移除。
 const promotionSettings = {
   enabled: true,
-  id: 'homepage-tencent-slow-topup',
+  id: 'homepage-hok-skins-and-slow-topup',
   showOncePerSession: true,
   delayMs: 700,
   autoAdvanceMs: 5200,
   slides: [
+    {
+      id: 'hok-cn-skin-preorder',
+      image: 'assets/images/promotions/hok-cn-skin-preorder-v1.png',
+      altZh: '王者荣耀国服皮肤预约：王昭君·无双 RM 250，瑶·珍品传说 RM 128，六耳猕猴·传说 RM 68。点击联系客服预约。人物为示意图。',
+      altEn: 'Honor of Kings (CN) skin preorders: Wang Zhaojun RM 250, Yao RM 128, Six-Eared Macaque RM 68. Tap to contact us. Artwork for illustration only.',
+      whatsappMessageZh: '你好，我想预约王者荣耀国服皮肤，请问如何办理？',
+      whatsappMessageEn: 'Hi, how can I preorder a skin for Honor of Kings (CN)?'
+    },
     {
       id: 'tencent-slow-topup-rm64-rm126',
       image: 'assets/images/promotions/tencent-slow-topup-zh-v4.png',

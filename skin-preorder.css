@@ -1,0 +1,35 @@
+/* Keep the original header, pricing and third portrait. Frame the two
+   published skin illustrations independently of the banner resolution. */
+[data-promotion-id="hok-cn-skin-preorder"] {
+  position: relative;
+  isolation: isolate;
+}
+[data-promotion-id="hok-cn-skin-preorder"]::before,
+[data-promotion-id="hok-cn-skin-preorder"]::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  z-index: 1;
+  top: 15.8%;
+  bottom: 29%;
+  background-repeat: no-repeat;
+  mask-image: linear-gradient(transparent, black 4%, black 87%, transparent);
+}
+[data-promotion-id="hok-cn-skin-preorder"]::before {
+  left: 0;
+  width: 37%;
+  background: url("assets/images/promotions/hok-zhaojun-reference.jpg") 20% 11% / auto 210% no-repeat;
+  top: 11%;
+  mask-image: linear-gradient(transparent, black 9%, black 87%, transparent),
+    linear-gradient(90deg, black 50%, transparent 60%),
+    linear-gradient(transparent 8%, black 12%, black 87%, transparent);
+  mask-composite: intersect, add;
+}
+[data-promotion-id="hok-cn-skin-preorder"]::after {
+  left: 29%;
+  width: 41%;
+  background: url("assets/images/promotions/hok-yao-reference.jpg") 43% 32% / auto 175% no-repeat;
+  mask-image: linear-gradient(transparent, black 4%, black 87%, transparent),
+    linear-gradient(90deg, transparent 2%, black 17%, black 84%, transparent 96%);
+  mask-composite: intersect;
+}

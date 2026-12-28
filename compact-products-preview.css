@@ -1,3 +1,4 @@
+@import url("skin-preorder.css");
 @import url("assets/images/games/tencent-topup/icons.css?v=3");
 @import url("compact-supplied-product-art.css?v=3");
 
@@ -93,6 +94,19 @@
 
 .page-game .compact-products .product-section[hidden] {
   display: none !important;
+}
+
+.compact-products .section-promotion {
+  display: block;
+  margin: 8px 8px 0;
+}
+
+.compact-products .section-promotion img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1672 / 941;
+  height: auto;
+  border-radius: 8px;
 }
 
 .page-game .compact-products .product-section-header {
