@@ -66,6 +66,20 @@ for (const amount of [10, 30, 50, 100, 200, 500, 1000, 2000, 5000, 10000]) {
   pricePresets[`liveCny${amount}`] = formatRmbTopupPrice(amount);
 }
 
+// 王者荣耀国服和和平精英的双系统慢充共用这两个价格。
+function tencentSlowTopupSection() {
+  return {
+    platform: 'shared',
+    title: '双系统慢充',
+    subtitle: 'Android / iOS Slow Top-Up',
+    icon: '◆',
+    products: [
+      { title: '1000 点券', en: '1000 Tokens', price: 'RM 68.00', note: '双系统慢充，预计 30 分钟至 24 小时完成充值 / Slow Top-Up · 30 min – 24 h' },
+      { title: '2000 点券', en: '2000 Tokens', price: 'RM 130.00', note: '双系统慢充，预计 30 分钟至 24 小时完成充值 / Slow Top-Up · 30 min – 24 h' }
+    ]
+  };
+}
+
 const categories = {
   intl: {
     title: '热门国际游戏',
@@ -2288,16 +2302,7 @@ const categories = {
       ]
     },
     
-    {
-      platform: 'shared',
-      title: '双系统慢充',
-      subtitle: 'Android / iOS Slow Top-Up',
-      icon: '◆',
-      products: [
-        { title: '1000 点券', en: '1000 Tokens', price: 'RM 64.00', note: '双系统慢充，预计 30 分钟至 24 小时完成充值 / Slow Top-Up · 30 min – 24 h' },
-        { title: '2000 点券', en: '2000 Tokens', price: 'RM 126.00', note: '双系统慢充，预计 30 分钟至 24 小时完成充值 / Slow Top-Up · 30 min – 24 h' }
-      ]
-    },
+    tencentSlowTopupSection(),
     {
       platform: 'shared',
       title: '皮肤预约',
@@ -2384,16 +2389,7 @@ const categories = {
         { title: '12980 点券 赠送 1138', en: '12980 点券 + 1138 赠送', pricePreset: 'cny1298', note: '安卓快充 / Android Fast Top-Up' }
       ]
     },
-    {
-      platform: 'shared',
-      title: '双系统慢充',
-      subtitle: 'Android / iOS Slow Top-Up',
-      icon: '◆',
-      products: [
-        { title: '1000 点券', en: '1000 Tokens', price: 'RM 64.00', note: '双系统慢充，预计 30 分钟至 24 小时完成充值 / Slow Top-Up · 30 min – 24 h' },
-        { title: '2000 点券', en: '2000 Tokens', price: 'RM 126.00', note: '双系统慢充，预计 30 分钟至 24 小时完成充值 / Slow Top-Up · 30 min – 24 h' }
-      ]
-    },
+    tencentSlowTopupSection(),
     {
       platform: 'shared',
       title: '特权精英卡',

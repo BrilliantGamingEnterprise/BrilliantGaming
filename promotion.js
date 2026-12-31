@@ -9,7 +9,7 @@
     ? settings.slides
     : (settings.image ? [settings] : []);
   const activeSlides = () => configuredSlides.filter((slide) => {
-    if (!slide?.image && slide?.characterArt?.length !== 2) return false;
+    if (!slide?.image) return false;
     return settings.isActive(slide);
   });
   let slides = activeSlides();
@@ -107,21 +107,6 @@
         <button class="campaign-popup-close" type="button" aria-label="${english ? 'Close promotion' : '关闭活动'}" data-campaign-close>×</button>
         <a class="campaign-popup-link" href="#" target="_blank" rel="noopener" data-campaign-contact>
           <img class="campaign-popup-image" src="" alt="" width="1672" height="941" draggable="false" data-campaign-image />
-          <div class="campaign-character-art" data-campaign-art hidden aria-hidden="true">
-            <div class="campaign-character-side campaign-character-left"><img alt="" draggable="false"></div>
-            <div class="campaign-character-side campaign-character-right"><img alt="" draggable="false"></div>
-            <div class="campaign-character-copy">
-              <span class="campaign-character-brand">Brilliant Gaming</span>
-              <strong class="campaign-character-title">${english ? 'Slow Top-Up Offer' : '双游戏慢充优惠'}</strong>
-              <span class="campaign-character-games">${english ? 'Honor of Kings (CN) × Peace Elite' : '王者荣耀国服 × 和平精英'}</span>
-              <div class="campaign-character-prices">
-                <div><span>${english ? '1,000 Tokens' : '1,000 点券'}</span><strong>RM 64</strong></div>
-                <div><span>${english ? '2,000 Tokens' : '2,000 点券'}</span><strong>RM 126</strong></div>
-              </div>
-              <span class="campaign-character-time">${english ? 'Estimated: 30 minutes to 24 hours' : '预计 30 分钟至 24 小时完成充值'}</span>
-              <span class="campaign-character-action">${english ? 'Check availability ↗' : '联系客服确认库存 ↗'}</span>
-            </div>
-          </div>
         </a>
         <nav class="campaign-games" aria-label="${english ? 'Login top-up offers' : '登入充值优惠'}" hidden></nav>
         <button class="campaign-popup-arrow campaign-popup-prev" type="button" aria-label="${english ? 'Previous promotion' : '上一个活动'}" data-campaign-prev>‹</button>
@@ -139,7 +124,6 @@
     const closeButton = overlay.querySelector('[data-campaign-close]');
     const contactLink = overlay.querySelector('[data-campaign-contact]');
     const campaignImage = overlay.querySelector('[data-campaign-image]');
-    const campaignArt = overlay.querySelector('[data-campaign-art]');
     const gameLinks = overlay.querySelector('.campaign-games');
     const previousButton = overlay.querySelector('[data-campaign-prev]');
     const nextButton = overlay.querySelector('[data-campaign-next]');
@@ -167,15 +151,11 @@
       return `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
     }
 
-    function usesCharacterArt(slide) {
-      return slide.characterArt?.length === 2 && (english ? !slide.imageEn : !slide.image);
-    }
 
     function preloadNextSlide() {
       if (!multipleSlides) return;
       const next = slides[(currentIndex + 1) % slides.length];
-      const sources = usesCharacterArt(next) ? next.characterArt : [(english && next.imageEn) || next.image];
-      sources.filter(Boolean).forEach((source) => { new Image().src = source; });
+      new Image().src = (english && next.imageEn) || next.image;
     }
 
     function showSlide(index, { track = true } = {}) {
@@ -186,7 +166,6 @@
       campaignImage.classList.add('is-changing');
       window.setTimeout(() => {
         if (!popupOpen || slide !== slides[currentIndex]) return;
-        const useCharacterArt = usesCharacterArt(slide);
         gameLinks.replaceChildren();
         if (slide.games?.length) {
           const label = document.createElement('strong');
@@ -208,13 +187,7 @@
         gameLinks.hidden = !gameLinks.childElementCount;
         dialog.classList.toggle('has-game-links', !gameLinks.hidden);
         contactLink.dataset.promotionId = slide.id || '';
-        campaignImage.hidden = useCharacterArt;
-        campaignArt.hidden = !useCharacterArt;
-        if (useCharacterArt) {
-          campaignArt.querySelectorAll('img').forEach((img, i) => { img.src = slide.characterArt[i]; });
-        } else {
-          campaignImage.src = (english && slide.imageEn) || slide.image;
-        }
+        campaignImage.src = (english && slide.imageEn) || slide.image;
         campaignImage.alt = altText;
         contactLink.setAttribute('aria-label', altText);
         contactLink.href = slide.href || getWhatsappUrl(slide);

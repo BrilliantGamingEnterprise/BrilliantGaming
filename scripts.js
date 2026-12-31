@@ -956,6 +956,31 @@ function updateCurrencySwitcherUI() {
   });
 }
 
+function showTopupDelayNotice(gameId) {
+  const { topupDelayNotice: notice, promotionSettings } = globalThis.BGE_SITE_CONFIG;
+  if (!notice?.gameIds.includes(gameId) || !promotionSettings.isActive(notice)) return;
+
+  const english = isEnglishLanguage();
+  const dialog = document.createElement('dialog');
+  dialog.id = 'topupDelayNotice';
+  dialog.className = 'currency-pause-dialog';
+  dialog.setAttribute('aria-labelledby', 'topupDelayTitle');
+  dialog.setAttribute('aria-describedby', 'topupDelayMessage');
+  dialog.innerHTML = `
+    <h2 id="topupDelayTitle">${english ? 'Top-up delays during the event' : '活动期间充值提醒'}</h2>
+    <p id="topupDelayMessage">${escapeHtml(english ? notice.en : notice.zh)}</p>
+    <form method="dialog">
+      <button type="submit" class="button button-primary" autofocus>${english ? 'Got it' : '我知道了'}</button>
+    </form>`;
+  document.body.appendChild(dialog);
+  dialog.showModal();
+  const timer = window.setTimeout(() => dialog.close(), Date.parse(notice.endsAt) - Date.now());
+  dialog.addEventListener('close', () => {
+    window.clearTimeout(timer);
+    dialog.remove();
+  }, { once: true });
+}
+
 function showCurrencyPauseNotice(trigger) {
   const english = isEnglishLanguage();
   const dialog = document.createElement('dialog');
@@ -4032,6 +4057,7 @@ function start() {
   } else if (page === 'game') {
     const params = getQueryParams();
     renderGamePage(params.category, params.gameId);
+    showTopupDelayNotice(params.gameId);
   } else if (categories[page]) {
     renderCategoryPage(page);
     initSearch();

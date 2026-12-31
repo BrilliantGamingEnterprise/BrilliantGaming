@@ -27,6 +27,15 @@ const currencyFlagClasses = {
   USD: 'us'
 };
 
+// 大型活动期间的进页提醒，结束时间不包含在内（马来西亚时间）。
+const topupDelayNotice = {
+  gameIds: ['honor-of-kings-cn', 'peace-elite'],
+  startsAt: '2026-12-31T00:00:00+08:00',
+  endsAt: '2027-01-05T00:00:00+08:00',
+  zh: '游戏大型活动期间，充值订单较多，到账可能比平时慢一些。我们会按下单顺序尽快处理，感谢你的耐心等候与谅解！',
+  en: 'Due to high demand during the in-game event, top-ups may take longer than usual. We’ll process orders in the order we receive them. Thank you for your patience!'
+};
+
 // 首页活动轮播。单项活动公布结束时间后，可在对应项目的 endsAt
 // 填入带马来西亚时区的 ISO 时间，过期项目会自动从轮播中移除。
 const promotionSettings = {
@@ -66,20 +75,6 @@ const promotionSettings = {
       whatsappMessageEn: 'Hi, how can I preorder a skin for Honor of Kings (CN)?'
     },
     {
-      id: 'tencent-slow-topup-rm64-rm126',
-      image: 'assets/images/promotions/tencent-slow-topup-zh-v4.png',
-      characterArt: [
-        'assets/images/promotions/tencent-slow-libai-official.jpg',
-        'assets/images/promotions/tencent-slow-peace-official.jpg'
-      ],
-      altZh: '王者荣耀国服、和平精英双系统慢充优惠：1000 点券 RM 64，2000 点券 RM 126。预计 30 分钟至 24 小时完成充值。点击联系客服确认库存。',
-      altEn: 'Honor of Kings (CN) and Peace Elite slow top-up offer: 1,000 tokens for RM 64 or 2,000 tokens for RM 126. Estimated delivery: 30 minutes to 24 hours. Tap to check availability.',
-      whatsappMessageZh: '你好，我想咨询王者荣耀国服／和平精英的慢充优惠（1000 点券 RM 64／2000 点券 RM 126），请问目前有货吗？',
-      whatsappMessageEn: 'Hi, is the Honor of Kings (CN) / Peace Elite slow top-up offer available (1,000 tokens RM 64 / 2,000 tokens RM 126)?',
-      startsAt: '',
-      endsAt: ''
-    },
-    {
       id: 'genshin-6480-welkin-rm320-2026',
       image: 'assets/images/promotions/genshin-6480-welkin-rm320-v2.png',
       altZh: '原神国际服，充值 6480 创世结晶送月卡（空月祝福），RM 320。',
@@ -96,6 +91,7 @@ const promotionSettings = {
     catalogSettings,
     currencySettings,
     currencyFlagClasses,
+    topupDelayNotice,
     promotionSettings: Object.freeze(promotionSettings)
   });
 })();
