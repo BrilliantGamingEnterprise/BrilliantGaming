@@ -908,3 +908,47 @@ html[lang="en"] .policy-en {
   display: flex;
   justify-content: flex-end;
 }
+
+#paymentNotice {
+  background: linear-gradient(145deg, #211e19, #111114 62%);
+  box-shadow: 0 18px 70px #0009;
+}
+
+#paymentTitle {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 1.35rem;
+}
+
+#paymentTitle span {
+  display: grid;
+  place-items: center;
+  flex: 0 0 32px;
+  height: 32px;
+  border-radius: 50%;
+  color: #241802;
+  background: #f3c765;
+}
+
+#paymentMessage {
+  line-height: 1.65;
+  color: #f3efe8;
+}
+
+#paymentMessage strong {
+  display: block;
+  color: #ffd278;
+}
+
+#paymentNotice .delay-message {
+  border-top: 1px solid #ffffff24;
+  padding-top: 16px;
+}
+
+#paymentNotice .delay-message h2 { font-size: 1rem; }
+#paymentNotice .delay-message p { margin-top: 6px; line-height: 1.55; font-size: .9rem; }
+#paymentNotice form { flex-direction: column; gap: 10px; }
+#paymentNotice .button { width: 100%; min-height: 44px; white-space: normal; text-align: center; }
+#paymentNotice .payment-dismiss { color: #f6ebdc; background: transparent; border: 1px solid #ffffff36; }
+#paymentNotice .button:focus-visible { outline: 2px solid #ffd278; outline-offset: 2px; }

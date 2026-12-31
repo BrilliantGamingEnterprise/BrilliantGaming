@@ -956,27 +956,66 @@ function updateCurrencySwitcherUI() {
   });
 }
 
-function showTopupDelayNotice(gameId) {
+const paymentNoticeKey = 'bge-payment-qr-20270101';
+
+function paymentNoticeText() {
+  return isEnglishLanguage() ? {
+    heading: 'Payment QR code update',
+    warning: 'Do not pay using the old QR code.',
+    instruction: 'Before transferring money, ask our support team for the new payment QR code.',
+    action: 'Get new QR via WhatsApp',
+    message: 'Hi, could you send me the new payment QR code for my order?'
+  } : {
+    heading: '收款码已更换',
+    warning: '请勿使用旧 QR 码转账。',
+    instruction: '付款前，请向客服索取新收款码。',
+    action: '向客服索取新 QR 码',
+    message: '你好，我要付款，请发给我新的收款 QR 码，谢谢。'
+  };
+}
+
+function showStoreNotice(gameId) {
   const { topupDelayNotice: notice, promotionSettings } = globalThis.BGE_SITE_CONFIG;
-  if (!notice?.gameIds.includes(gameId) || !promotionSettings.isActive(notice)) return;
+  const delayed = notice?.gameIds.includes(gameId) && promotionSettings.isActive(notice);
+  const preview = ['127.0.0.1', 'localhost'].includes(location.hostname)
+    && new URLSearchParams(location.search).get('preview') === 'payment';
+  let showPayment = true;
+  try {
+    showPayment = preview || sessionStorage.getItem(paymentNoticeKey) !== '1';
+  } catch { /* Still warn customers if storage is unavailable. */ }
+  if (!showPayment && !delayed) return;
 
   const english = isEnglishLanguage();
+  const copy = paymentNoticeText();
   const dialog = document.createElement('dialog');
-  dialog.id = 'topupDelayNotice';
+  dialog.id = showPayment ? 'paymentNotice' : 'topupDelayNotice';
   dialog.className = 'currency-pause-dialog';
-  dialog.setAttribute('aria-labelledby', 'topupDelayTitle');
-  dialog.setAttribute('aria-describedby', 'topupDelayMessage');
+  dialog.setAttribute('aria-labelledby', showPayment ? 'paymentTitle' : 'topupDelayTitle');
+  dialog.setAttribute('aria-describedby', showPayment ? 'paymentMessage' : 'topupDelayMessage');
   dialog.innerHTML = `
-    <h2 id="topupDelayTitle">${english ? 'Top-up delays during the event' : '活动期间充值提醒'}</h2>
-    <p id="topupDelayMessage">${escapeHtml(english ? notice.en : notice.zh)}</p>
+    ${showPayment ? `
+      <h2 id="paymentTitle"><span aria-hidden="true">!</span>${copy.heading}</h2>
+      <p id="paymentMessage"><strong>${copy.warning}</strong>${copy.instruction}</p>
+    ` : ''}
+    ${delayed ? `<section class="delay-message">
+      <h2 id="topupDelayTitle">${english ? 'Top-up delays during the event' : '活动期间充值提醒'}</h2>
+      <p id="topupDelayMessage">${escapeHtml(english ? notice.en : notice.zh)}</p>
+    </section>` : ''}
     <form method="dialog">
-      <button type="submit" class="button button-primary" autofocus>${english ? 'Got it' : '我知道了'}</button>
+      ${showPayment ? `<a class="button button-primary" href="https://wa.me/${catalogSettings.whatsappNumber}?text=${encodeURIComponent(copy.message)}" target="_blank" rel="noopener noreferrer">${copy.action} ↗</a>` : ''}
+      <button type="submit" class="button ${showPayment ? 'payment-dismiss' : 'button-primary'}" autofocus>${english ? 'Got it' : '我知道了'}</button>
     </form>`;
   document.body.appendChild(dialog);
   dialog.showModal();
-  const timer = window.setTimeout(() => dialog.close(), Date.parse(notice.endsAt) - Date.now());
+  const timer = delayed && window.setTimeout(() => {
+    if (showPayment) dialog.querySelector('.delay-message')?.remove();
+    else dialog.close();
+  }, Date.parse(notice.endsAt) - Date.now());
   dialog.addEventListener('close', () => {
     window.clearTimeout(timer);
+    if (showPayment && !preview) {
+      try { sessionStorage.setItem(paymentNoticeKey, '1'); } catch { /* No storage */ }
+    }
     dialog.remove();
   }, { once: true });
 }
@@ -1626,6 +1665,7 @@ ${uiText('order.total')}${separator}${formatTotal(total)}`;
 }
 
 function showOrderCopiedDialog(onConfirm) {
+  const payment = paymentNoticeText();
   const existing = document.getElementById('orderCopiedDialog');
   if (existing) existing.remove();
 
@@ -1641,6 +1681,7 @@ function showOrderCopiedDialog(onConfirm) {
       <p>${escapeHtml(uiText('order.dialogText')).replace(/\n/g, '<br>')}</p>
       <div class="order-copied-note">
         ${escapeHtml(uiText('order.dialogNote'))}
+        <br>${payment.warning} ${payment.instruction}
       </div>
       <button type="button" class="button button-primary" id="orderCopiedConfirm">
         ${escapeHtml(uiText('order.dialogConfirm'))}
@@ -4057,13 +4098,15 @@ function start() {
   } else if (page === 'game') {
     const params = getQueryParams();
     renderGamePage(params.category, params.gameId);
-    showTopupDelayNotice(params.gameId);
   } else if (categories[page]) {
     renderCategoryPage(page);
     initSearch();
   }
   initEvents();
   refreshCurrencyDisplay();
+  if (page === 'home' || page === 'game' || categories[page]) {
+    showStoreNotice(page === 'game' ? getQueryParams().gameId : null);
+  }
   if (cartChanged) notifyCatalogCartChanged();
 }
 

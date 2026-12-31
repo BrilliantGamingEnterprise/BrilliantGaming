@@ -413,7 +413,11 @@
     window.addEventListener('pageshow', refreshSlides);
     document.addEventListener('visibilitychange', refreshSlides);
     if (shouldAutoOpen) {
-      window.setTimeout(createPopup, Math.max(0, Number(settings.delayMs) || 0));
+      window.setTimeout(() => {
+        const notice = document.getElementById('paymentNotice');
+        if (notice?.open) notice.addEventListener('close', createPopup, { once: true });
+        else createPopup();
+      }, Math.max(0, Number(settings.delayMs) || 0));
     }
   };
   window.addEventListener('bge:languagechange', updateLauncherLanguage);
