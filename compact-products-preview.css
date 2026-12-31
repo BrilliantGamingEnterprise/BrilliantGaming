@@ -233,6 +233,15 @@
   grid-column: 2;
 }
 
+.monthly-pass-gift {
+  display: block;
+  margin-top: 4px;
+  font-size: .75rem;
+  line-height: 1.45;
+  color: var(--compact-gold);
+  white-space: normal;
+}
+
 .page-game .compact-products .product-card h3 {
   margin: 0 !important;
   color: #faf4e8 !important;

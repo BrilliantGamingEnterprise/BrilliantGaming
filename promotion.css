@@ -438,6 +438,79 @@ body.campaign-popup-open {
   }
 }
 
+.campaign-games:not([hidden]) {
+  display: grid;
+  grid-template-columns: repeat(5, 12%);
+  justify-content: center;
+  gap: 8px 5%;
+  padding: 8px 0 12px;
+  border-top: 1px solid #e7bf7466;
+  background: linear-gradient(#111d43, #070d24);
+  border-radius: 0 0 14px 14px;
+}
+
+.campaign-games strong {
+  grid-column: 1 / -1;
+  font: 700 14px/18px system-ui, sans-serif;
+  text-align: center;
+  letter-spacing: .08em;
+  color: #ffe097;
+}
+
+.campaign-games a {
+  border-radius: 24%;
+  box-shadow: 0 0 0 1px #edcb8e, 0 4px 10px #040914;
+}
+
+.campaign-games img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: inherit;
+}
+
+.campaign-games a:is(:focus-visible, :hover) {
+  outline: 2px solid #ffe3a0;
+  outline-offset: 3px;
+}
+
+.campaign-popup-dialog.has-game-links {
+  width: min(620px, calc(100vw - 28px), calc((100dvh - 142px) / 1.37));
+  margin-bottom: 46px;
+  overflow: visible;
+  border-radius: 14px;
+}
+
+.has-game-links .campaign-popup-image {
+  aspect-ratio: 1122 / 1402;
+  border-radius: 14px 14px 0 0;
+}
+
+.has-game-links .campaign-popup-link,
+.has-game-links .campaign-popup-image {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+@media (min-width: 641px) {
+  .has-game-links .campaign-popup-prev { left: -62px; }
+  .has-game-links .campaign-popup-next { right: -62px; }
+  .has-game-links .campaign-popup-dots { bottom: -40px; }
+  .campaign-popup-dialog.has-game-links { max-width: calc(100vw - 150px); }
+}
+
+@media (max-height: 490px) {
+  .campaign-popup-dialog.has-game-links {
+    width: min(calc(100vw - 32px), calc((100dvh - 84px) * 1.2));
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    align-items: center;
+  }
+  .has-game-links .campaign-games { grid-template-columns: repeat(2, 34%); border: 0; }
+  .has-game-links .campaign-games strong { font-size: 11px; }
+  .has-game-links .campaign-popup-close { top: 0; right: 0; transform: translate(25%, -40%); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .campaign-popup-launcher,
   .campaign-popup,

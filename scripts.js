@@ -485,7 +485,9 @@ function getCartItemEnglishSection(item) {
 function getCartItemDisplayTitle(item) {
   const productTitle = isEnglishLanguage() ? getCartItemEnglishTitle(item) : getCartItemChineseTitle(item);
   const sectionTitle = isEnglishLanguage() ? getCartItemEnglishSection(item) : getCartItemChineseSection(item);
-  return sectionTitle ? `${sectionTitle} · ${productTitle}` : productTitle;
+  const title = sectionTitle ? `${sectionTitle} · ${productTitle}` : productTitle;
+  const gift = monthlyPassGift(cartContext?.gameId, item.sectionKey, getCartItemChineseTitle(item));
+  return gift ? `${title}（${gift}）` : title;
 }
 
 function getCartItemKey(item) {
@@ -2535,6 +2537,34 @@ const compactItemArtwork = new Map([
 // View boxes in source artwork; exclude surrounding whitespace, captions and neighboring items.
 const pokeGoldReference = { image: 'poke-gold-reference.png', width: 1149, height: 844 };
 const promotionById = new Map((globalThis.BGE_SITE_CONFIG.promotionSettings?.slides || []).map(slide => [slide.id, slide]));
+const newYearOffer = promotionById.get('new-year-6480');
+
+function monthlyPassGift(gameId, sectionKey, title) {
+  if (!newYearOffer || !/^6480\s/.test(title) || !globalThis.BGE_SITE_CONFIG.promotionSettings.isActive(newYearOffer)) return '';
+  const offer = newYearOffer.games.find(entry => entry.id === gameId);
+  if (!offer) return '';
+  const game = categories.intl.games.find(entry => entry.id === gameId);
+  const login = game?.productSections.find(section => section.id === sectionKey && section.title.endsWith('·登入充值'));
+  if (!login?.products.some(product => product.title === title)) return '';
+  const pass = game.productSections.flatMap(section => section.products).find(product => product.title === offer.pass);
+  if (!pass) return '';
+  return isEnglishLanguage() ? `Free: ${pass.en} ×1` : `免费送月卡：${pass.title} ×1`;
+}
+
+function watchMonthlyPassExpiry() {
+  if (!newYearOffer || !globalThis.BGE_SITE_CONFIG.promotionSettings.isActive(newYearOffer)) return;
+  const expiry = Date.parse(newYearOffer.endsAt);
+  function expireGift() {
+    if (Date.now() < expiry) return;
+    document.querySelectorAll('.monthly-pass-gift').forEach(label => label.remove());
+    renderCartItems();
+    window.removeEventListener('pageshow', expireGift);
+    document.removeEventListener('visibilitychange', expireGift);
+  }
+  window.setTimeout(expireGift, expiry - Date.now() + 1);
+  window.addEventListener('pageshow', expireGift);
+  document.addEventListener('visibilitychange', expireGift);
+}
 const skinPoster = promotionById.get('hok-cn-skin-preorder');
 const compactProductReferenceCrops = new Map([
   ['honor-of-kings-cn:王昭君 · 无双', { path: 'assets/images/promotions/hok-zhaojun-reference.jpg', width: 1080, height: 549, viewBox: '218 42 160 160' }],
@@ -2864,7 +2894,9 @@ function makeProductCard(product, gameId = '', section = null, sectionKey = '', 
   } else if (illustration && !compactOfficialAppArtwork.has(gameId)) {
     cardDetail = isEnglishLanguage() ? 'Illustration · not official artwork' : '商品示意图 · 非官方原图';
   }
-  const cardCopy = `<h3>${escapeHtml(cardTitle)}</h3>${!compact || cardDetail ? `<p>${escapeHtml(cardDetail)}</p>` : ''}`;
+  const gift = monthlyPassGift(gameId, sectionKey, titleZh);
+  const giftLine = gift ? `<strong class="monthly-pass-gift">${escapeHtml(gift)}<br>${isEnglishLanguage() ? 'Login only · Dec 31 – Jan 2' : '仅限登入充值 · 12月31日–1月2日'}</strong>` : '';
+  const cardCopy = `<h3>${escapeHtml(cardTitle)}</h3>${!compact || cardDetail ? `<p>${escapeHtml(cardDetail)}</p>` : ''}${giftLine}`;
 
   if (resolvedProduct.tieredExchangeAmount) {
     const tiers = Array.isArray(resolvedProduct.exchangeTiers) ? resolvedProduct.exchangeTiers : [];
@@ -2958,7 +2990,7 @@ function makeProductSections(game, platformOverride = '') {
     const stylesheet = document.createElement('link');
     stylesheet.id = 'compact-products-style';
     stylesheet.rel = 'stylesheet';
-    stylesheet.href = 'compact-products-preview.css?v=15';
+    stylesheet.href = 'compact-products-preview.css?v=16';
     document.head.append(stylesheet);
   }
   const promo = new URLSearchParams(window.location.search).get('promo');
@@ -3986,6 +4018,7 @@ function refreshLanguageContent() {
 }
 
 function start() {
+  watchMonthlyPassExpiry();
   const cartChanged = refreshCatalogCart();
   initCurrencySwitcher();
   updateCartUI();

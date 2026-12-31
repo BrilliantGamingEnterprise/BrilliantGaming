@@ -31,11 +31,32 @@ const currencyFlagClasses = {
 // 填入带马来西亚时区的 ISO 时间，过期项目会自动从轮播中移除。
 const promotionSettings = {
   enabled: true,
-  id: 'homepage-hok-skins-and-slow-topup',
+  id: 'homepage-new-year-6480-2027',
+  isActive(slide, now = Date.now()) {
+    return (!slide.startsAt || now >= Date.parse(slide.startsAt))
+      && (!slide.endsAt || now < Date.parse(slide.endsAt));
+  },
   showOncePerSession: true,
   delayMs: 700,
   autoAdvanceMs: 5200,
   slides: [
+    {
+      id: 'new-year-6480',
+      image: 'assets/images/promotions/new-year-6480-2027-portrait.png',
+      startsAt: '2026-12-31T00:00:00+08:00',
+      endsAt: '2027-01-03T00:00:00+08:00',
+      altZh: '12月31日至1月2日，原神、崩坏：星穹铁道、绝区零、鸣潮、星布谷地，登入充值 6480 免费送一张对应游戏月卡。点击咨询客服。',
+      altEn: 'Dec 31 – Jan 2 (MYT): Get a free monthly pass with a 6480 login top-up in Genshin Impact, Honkai: Star Rail, Zenless Zone Zero, Wuthering Waves or Petit Planet. Tap to contact support.',
+      whatsappMessageZh: '你好，我想参加跨年活动：登入充值 6480 送一张月卡。',
+      whatsappMessageEn: 'Hi, I would like the New Year 6480 login top-up with a free monthly pass.',
+      games: [
+        { id: 'genshin', icon: 'app-icons/genshin.jpg', pass: '空月祝福' },
+        { id: 'honkai-star-rail', icon: 'app-icons/honkai-star-rail.webp', pass: '列车补给凭证' },
+        { id: 'zenless-zone-zero', icon: 'app-icons/zenless-zone-zero.webp', pass: '绳网会员' },
+        { id: 'wuthering-waves', icon: 'app-icons/wuthering-waves.webp', pass: '月相观测卡' },
+        { id: 'petit-planet', icon: 'petit-planet.png', pass: '星球培育通行证' }
+      ]
+    },
     {
       id: 'hok-cn-skin-preorder',
       image: 'assets/images/promotions/hok-cn-skin-preorder-v1.png',

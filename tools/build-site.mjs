@@ -175,6 +175,8 @@ function generatedGameHtml(template, categoryId, category, game) {
     provider: { '@type': 'Organization', name: 'Brilliant Gaming', url: `${siteUrl}/` }
   };
   let output = template
+    .replace(/(?:site-config|scripts)\.js\?v=[^"]+/g, (src) =>
+      siteConfig.promotionSettings.slides.some(slide => slide.games?.some(entry => entry.id === game.id)) ? src + '-new-year-2027' : src)
     .replace(/(?:site-config|catalog-data|scripts)\.js\?v=[^"]+/g, (src) => game.id === 'honor-of-kings-cn' ? src + '-skins-v2' : src)
     .replace(/(?:catalog-data|scripts)\.js\?v=[^"]+/g, (src) => ['honor-of-kings-cn', 'peace-elite'].includes(game.id) ? src + '-slow-64-126' : src)
     .replace('<meta name="viewport" content="width=device-width, initial-scale=1.0" />', '<meta name="viewport" content="width=device-width, initial-scale=1.0" />\n  <base href="../../">')

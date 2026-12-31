@@ -5,17 +5,14 @@
   if (!settings?.enabled) return;
 
   const previewMode = new URLSearchParams(window.location.search).get('preview') === 'promotion';
-  const now = Date.now();
   const configuredSlides = Array.isArray(settings.slides) && settings.slides.length
     ? settings.slides
     : (settings.image ? [settings] : []);
-  const slides = configuredSlides.filter((slide) => {
+  const activeSlides = () => configuredSlides.filter((slide) => {
     if (!slide?.image && slide?.characterArt?.length !== 2) return false;
-    const startsAt = slide.startsAt ? Date.parse(slide.startsAt) : 0;
-    const endsAt = slide.endsAt ? Date.parse(slide.endsAt) : Number.POSITIVE_INFINITY;
-    return (!Number.isFinite(startsAt) || now >= startsAt)
-      && (!Number.isFinite(endsAt) || now < endsAt);
+    return settings.isActive(slide);
   });
+  let slides = activeSlides();
 
   if (!slides.length) return;
 
@@ -23,6 +20,17 @@
   const showOncePerSession = settings.showOncePerSession !== false;
   let launcher = null;
   let popupOpen = false;
+  let closeCurrentPopup;
+
+  function refreshSlides() {
+    const next = activeSlides();
+    if (next.length === slides.length && next.every((slide, i) => slide === slides[i])) return;
+    closeCurrentPopup?.();
+    slides = next;
+    launcher?.remove();
+    launcher = null;
+    if (slides.length) createLauncher();
+  }
 
   function wasShownThisSession() {
     try {
@@ -86,7 +94,8 @@
   }
 
   function createPopup() {
-    if (popupOpen) return;
+    refreshSlides();
+    if (popupOpen || !slides.length) return;
     const english = isEnglish();
     const whatsappNumber = globalThis.BGE_SITE_CONFIG?.catalogSettings?.whatsappNumber || '';
     const overlay = document.createElement('div');
@@ -114,6 +123,7 @@
             </div>
           </div>
         </a>
+        <nav class="campaign-games" aria-label="${english ? 'Login top-up offers' : '登入充值优惠'}" hidden></nav>
         <button class="campaign-popup-arrow campaign-popup-prev" type="button" aria-label="${english ? 'Previous promotion' : '上一个活动'}" data-campaign-prev>‹</button>
         <button class="campaign-popup-arrow campaign-popup-next" type="button" aria-label="${english ? 'Next promotion' : '下一个活动'}" data-campaign-next>›</button>
         <div class="campaign-popup-dots" role="tablist" aria-label="${english ? 'Promotion slides' : '活动图片'}">
@@ -130,6 +140,7 @@
     const contactLink = overlay.querySelector('[data-campaign-contact]');
     const campaignImage = overlay.querySelector('[data-campaign-image]');
     const campaignArt = overlay.querySelector('[data-campaign-art]');
+    const gameLinks = overlay.querySelector('.campaign-games');
     const previousButton = overlay.querySelector('[data-campaign-prev]');
     const nextButton = overlay.querySelector('[data-campaign-next]');
     const dotButtons = Array.from(overlay.querySelectorAll('[data-campaign-dot]'));
@@ -174,7 +185,28 @@
 
       campaignImage.classList.add('is-changing');
       window.setTimeout(() => {
+        if (!popupOpen || slide !== slides[currentIndex]) return;
         const useCharacterArt = usesCharacterArt(slide);
+        gameLinks.replaceChildren();
+        if (slide.games?.length) {
+          const label = document.createElement('strong');
+          label.textContent = english ? 'Login top-ups only' : '仅限登入充值';
+          gameLinks.append(label);
+        }
+        for (const { id, icon } of slide.games || []) {
+          const game = globalThis.BGE_CATALOG_DATA.categories.intl.games.find(entry => entry.id === id);
+          if (!game) continue;
+          const link = document.createElement('a');
+          link.href = `/games/${id}/?lang=${english ? 'en' : 'zh'}`;
+          const img = new Image();
+          img.src = 'assets/images/games/' + icon;
+          img.alt = english ? game.description : game.name;
+          link.title = img.alt;
+          link.append(img);
+          gameLinks.append(link);
+        }
+        gameLinks.hidden = !gameLinks.childElementCount;
+        dialog.classList.toggle('has-game-links', !gameLinks.hidden);
         contactLink.dataset.promotionId = slide.id || '';
         campaignImage.hidden = useCharacterArt;
         campaignArt.hidden = !useCharacterArt;
@@ -213,7 +245,7 @@
 
     function startAutoAdvance() {
       stopAutoAdvance();
-      if (!multipleSlides || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      if (!popupOpen || !multipleSlides || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       autoAdvanceTimer = window.setInterval(() => showSlide(currentIndex + 1), autoAdvanceMs);
     }
 
@@ -223,6 +255,7 @@
     }
 
     function closePopup() {
+      closeCurrentPopup = null;
       stopAutoAdvance();
       popupOpen = false;
       overlay.classList.remove('is-open');
@@ -377,6 +410,7 @@
     }
 
     popupOpen = true;
+    closeCurrentPopup = closePopup;
     markShownThisSession();
     if (launcher) {
       launcher.hidden = true;
@@ -397,6 +431,14 @@
 
   const ready = () => {
     createLauncher();
+    for (const slide of configuredSlides) {
+      for (const date of [slide.startsAt, slide.endsAt]) {
+        const delay = Date.parse(date) - Date.now();
+        if (delay > 0 && delay < 2147483647) window.setTimeout(refreshSlides, delay + 1);
+      }
+    }
+    window.addEventListener('pageshow', refreshSlides);
+    document.addEventListener('visibilitychange', refreshSlides);
     if (shouldAutoOpen) {
       window.setTimeout(createPopup, Math.max(0, Number(settings.delayMs) || 0));
     }
