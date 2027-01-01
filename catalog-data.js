@@ -2310,8 +2310,8 @@ const categories = {
       promotionId: 'hok-cn-skin-preorder',
       icon: '◆',
       products: [
-        { title: '王昭君 · 无双', en: 'Wang Zhaojun · Flawless', price: 'RM 250.00', note: '皮肤预约 / Skin Preorder' },
-        { title: '瑶 · 珍品传说', en: 'Yao · Premium Legend', price: 'RM 128.00', note: '皮肤预约 / Skin Preorder' },
+        { title: '王昭君 · 无双', en: 'Wang Zhaojun · Flawless', price: 'RM 268.00', note: '皮肤预约 / Skin Preorder' },
+        { title: '瑶 · 珍品传说', en: 'Yao · Premium Legend', price: 'RM 138.00', note: '皮肤预约 / Skin Preorder' },
         { title: '六耳猕猴 · 传说', en: 'Six-Eared Macaque · Legend', price: 'RM 68.00', note: '皮肤预约 / Skin Preorder' }
       ]
     }

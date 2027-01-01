@@ -73,7 +73,7 @@ globalThis.BGE_CATALOG_META = Object.freeze({
     "intl/yulgang-w": "2026-09-03",
     "intl/ddtank-origin-malaysia": "2026-08-04",
     "intl/petit-planet": "2026-12-16",
-    "cn/honor-of-kings-cn": "2026-12-31",
+    "cn/honor-of-kings-cn": "2027-01-01",
     "cn/wangzhe-wanxiangqi": "2026-12-04",
     "cn/peace-elite": "2026-12-31",
     "cn/huoying-renzhe": "2026-12-04",
