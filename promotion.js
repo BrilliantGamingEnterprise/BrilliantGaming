@@ -9,7 +9,7 @@
     ? settings.slides
     : (settings.image ? [settings] : []);
   const activeSlides = () => configuredSlides.filter((slide) => {
-    if (!slide?.image) return false;
+    if (!slide?.image && !slide?.skinGifts) return false;
     return settings.isActive(slide);
   });
   let slides = activeSlides();
@@ -155,7 +155,7 @@
     function preloadNextSlide() {
       if (!multipleSlides) return;
       const next = slides[(currentIndex + 1) % slides.length];
-      new Image().src = (english && next.imageEn) || next.image;
+      if (next.image) new Image().src = (english && next.imageEn) || next.image;
     }
 
     function showSlide(index, { track = true } = {}) {
@@ -187,8 +187,14 @@
         gameLinks.hidden = !gameLinks.childElementCount;
         dialog.classList.toggle('has-game-links', !gameLinks.hidden);
         contactLink.dataset.promotionId = slide.id || '';
-        campaignImage.src = (english && slide.imageEn) || slide.image;
-        campaignImage.alt = altText;
+        dialog.classList.toggle('has-skin-gifts', !!slide.skinGifts);
+        if (slide.skinGifts) {
+          contactLink.innerHTML = makeSkinGiftBoard(slide, english);
+        } else {
+          campaignImage.src = (english && slide.imageEn) || slide.image;
+          campaignImage.alt = altText;
+          contactLink.replaceChildren(campaignImage);
+        }
         contactLink.setAttribute('aria-label', altText);
         contactLink.href = slide.href || getWhatsappUrl(slide);
         contactLink.target = slide.href?.startsWith('/') ? '_self' : '_blank';

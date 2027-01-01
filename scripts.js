@@ -2631,11 +2631,11 @@ function watchMonthlyPassExpiry() {
   window.addEventListener('pageshow', expireGift);
   document.addEventListener('visibilitychange', expireGift);
 }
-const skinPoster = promotionById.get('hok-cn-skin-preorder');
 const compactProductReferenceCrops = new Map([
-  ['honor-of-kings-cn:王昭君 · 无双', { path: 'assets/images/promotions/hok-zhaojun-reference.jpg', width: 1080, height: 549, viewBox: '218 42 160 160' }],
-  ['honor-of-kings-cn:瑶 · 珍品传说', { path: 'assets/images/promotions/hok-yao-reference.jpg', width: 1080, height: 608, viewBox: '364 61 236 236' }],
-  ['honor-of-kings-cn:六耳猕猴 · 传说', { path: skinPoster?.image, width: 1672, height: 941, viewBox: '1244 134 388 388' }],
+  ['honor-of-kings-cn:王昭君 · 梦江南', { path: 'assets/images/promotions/hok-zhaojun-reference.jpg', width: 1080, height: 549, viewBox: '218 42 160 160' }],
+  ['honor-of-kings-cn:诸葛亮 · 天机白泽', { path: 'assets/images/promotions/kongming-baize-official.jpg', width: 1200, height: 675, viewBox: '390 55 220 220' }],
+  ['honor-of-kings-cn:瑶 · 霜冬藏', { path: 'assets/images/promotions/hok-yao-reference.jpg', width: 1080, height: 608, viewBox: '364 61 236 236' }],
+  ['honor-of-kings-cn:张飞 · 兔狲·蓬尾', { path: 'assets/images/promotions/hok-zhangfei-pengwei.jpg', width: 1920, height: 882, viewBox: '933 72 365 365' }],
   ['honkai-star-rail:无名客的荣勋', { image: 'nameless-honor-reference.png', width: 600, height: 250, viewBox: '209 11 190 190' }],
   // The publisher screenshots are used only for their item art, not the reference prices or bonuses.
   ...[
@@ -2932,6 +2932,9 @@ function makeProductCard(product, gameId = '', section = null, sectionKey = '', 
     && titleZh.match(/^(\d+) 星钻(?: 赠送 (\d+))?$/);
   let cardTitle = title;
   let cardDetail = subtitle;
+  if (section?.promotionId === 'hok-cn-skin-gifts') {
+    cardDetail = resolvedProduct.note.split(' / ')[isEnglishLanguage() ? 1 : 0];
+  }
   if (tokenParts) {
     const [, amount, bonus] = tokenParts;
     cardTitle = `${amount} ${isEnglishLanguage() ? 'Tokens' : '点券'}`;
@@ -3012,14 +3015,39 @@ function makeProductCard(product, gameId = '', section = null, sectionKey = '', 
     </article>`;
 }
 
+// Both placements draw names and prices from the same products as the cart.
+function makeSkinGiftBoard(slide, en) {
+  const game = categories.cn.games.find(g => g.id === 'honor-of-kings-cn');
+  const section = game.productSections.find(s => s.promotionId === slide.id);
+  const lineup = section.products.map(product => {
+    const art = compactProductReferenceCrops.get(game.id + ':' + product.title);
+    const [hero, skin] = (en ? product.en : product.title).split(' · ');
+    const tier = product.note.split(' / ')[en ? 1 : 0].split(' · ')[0];
+    const amount = resolveProductPrice(product).price.replace(/^RM\s*/, '').replace(/\.00$/, '');
+    return `<span class="gift-strip">
+      <span class="gift-splash" style="background-image:url('${escapeAttribute(art.path)}')"></span>
+      <span class="gift-copy"><span>${escapeHtml(hero)}<em>${escapeHtml(tier)}</em></span>
+        <strong>${escapeHtml(skin)}</strong></span>
+      <span class="gift-price">RM <b>${escapeHtml(amount)}</b></span>
+    </span>`;
+  }).join('');
+  return `<span class="gift-board${en ? ' gift-en' : ''}">
+    <span class="gift-mast"><span role="img" aria-label="Brilliant Gaming"></span>
+      ${en ? 'HONOR OF KINGS · CN' : '王者荣耀 · 国服'}</span>
+    <span class="gift-heading">${en ? 'NEW YEAR' : '元旦'} <strong>${en ? 'SKIN GIFTS' : '皮肤代送'}</strong></span>
+    <span class="gift-lineup">${lineup}</span>
+    <span class="gift-foot">${en ? 'Same price on iOS & Android' : '苹果安卓同价'}</span>
+  </span>`;
+}
+
 function makeSectionPromotion(section) {
   const slide = promotionById.get(section.promotionId);
-  if (!slide?.image) return '';
+  if (!slide?.image && !slide?.skinGifts) return '';
   const en = isEnglishLanguage();
   const message = en ? slide.whatsappMessageEn : slide.whatsappMessageZh;
   const href = `https://wa.me/${catalogSettings.whatsappNumber}?text=${encodeURIComponent(message)}`;
   return `<a class="section-promotion" data-promotion-id="${escapeAttribute(slide.id)}" href="${escapeAttribute(href)}" target="_blank" rel="noopener noreferrer">
-    <img src="${escapeAttribute(slide.image)}" alt="${escapeAttribute(en ? slide.altEn : slide.altZh)}" loading="lazy">
+    ${slide.skinGifts ? makeSkinGiftBoard(slide, en) : `<img src="${escapeAttribute(slide.image)}" alt="${escapeAttribute(en ? slide.altEn : slide.altZh)}" loading="lazy">`}
   </a>`;
 }
 
@@ -3056,7 +3084,7 @@ function makeProductSections(game, platformOverride = '') {
     const stylesheet = document.createElement('link');
     stylesheet.id = 'compact-products-style';
     stylesheet.rel = 'stylesheet';
-    stylesheet.href = 'compact-products-preview.css?v=16';
+    stylesheet.href = 'compact-products-preview.css?v=18';
     document.head.append(stylesheet);
   }
   const promo = new URLSearchParams(window.location.search).get('promo');

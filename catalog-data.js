@@ -2305,14 +2305,15 @@ const categories = {
     tencentSlowTopupSection(),
     {
       platform: 'shared',
-      title: '皮肤预约',
-      subtitle: 'Skin Preorders',
-      promotionId: 'hok-cn-skin-preorder',
+      title: '皮肤代送',
+      subtitle: 'Skin Gifting',
+      promotionId: 'hok-cn-skin-gifts',
       icon: '◆',
       products: [
-        { title: '王昭君 · 无双', en: 'Wang Zhaojun · Flawless', price: 'RM 268.00', note: '皮肤预约 / Skin Preorder' },
-        { title: '瑶 · 珍品传说', en: 'Yao · Premium Legend', price: 'RM 138.00', note: '皮肤预约 / Skin Preorder' },
-        { title: '六耳猕猴 · 传说', en: 'Six-Eared Macaque · Legend', price: 'RM 68.00', note: '皮肤预约 / Skin Preorder' }
+        { title: '王昭君 · 梦江南', en: 'Wang Zhaojun · Meng Jiangnan', price: 'RM 268.00', note: '无双限定 · 代送 / Flawless Limited · Gift' },
+        { title: '诸葛亮 · 天机白泽', en: 'Zhuge Liang · Tianji Baize', price: 'RM 268.00', note: '无双限定 · 代送 / Flawless Limited · Gift' },
+        { title: '瑶 · 霜冬藏', en: 'Yao · Shuang Dong Cang', price: 'RM 138.00', note: '珍品传说 · 代送 / Premium Legend · Gift' },
+        { title: '张飞 · 兔狲·蓬尾', en: 'Zhang Fei · Pallas’s Cat', price: 'RM 138.00', note: '珍品传说 · 代送 / Premium Legend · Gift' }
       ]
     }
   ]
